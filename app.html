@@ -3298,11 +3298,7 @@
                 </button>
 
                 <!-- Floating Immersion Mode Controls Pill -->
-                <div id="immersion-floating-bar" class="hidden pointer-events-auto bg-theme-panel/95 backdrop-blur border border-theme rounded-full shadow-2xl px-3 py-1.5 flex flex-wrap items-center gap-2 text-xs">
-                    <button id="btn-immersion-toc" class="flex items-center gap-1 px-2.5 py-1 rounded-full hover:bg-theme-main font-medium transition" title="点击展开/收起目录（左侧小把手悬停也可自动展开）">
-                        <i data-lucide="list-tree" class="w-3.5 h-3.5 text-theme-accent"></i>
-                        <span>Index</span>
-                    </button>
+                <div id="immersion-floating-bar" class="hidden pointer-events-auto bg-theme-panel/95 backdrop-blur border border-theme rounded-full shadow-2xl px-3 py-1.5 flex items-center gap-2 text-xs">
                     <button id="btn-immersion-tts" class="flex items-center gap-1 px-2.5 py-1 rounded-full hover:bg-theme-main font-medium transition" title="Listen to Document Audio">
                         <i data-lucide="headphones" class="w-3.5 h-3.5 text-theme-accent"></i>
                         <span>Listen</span>
@@ -3310,22 +3306,6 @@
                     <button id="btn-immersion-notes" class="flex items-center gap-1 px-2.5 py-1 rounded-full hover:bg-theme-main font-medium transition" title="Open Notes Panel">
                         <i data-lucide="highlighter" class="w-3.5 h-3.5 text-theme-accent"></i>
                         <span>Notes</span>
-                    </button>
-                    <button id="btn-immersion-mark" class="flex items-center gap-1 px-2 py-1 rounded-full hover:bg-theme-main font-medium transition" title="Mark current reading spot (Alt+M)">
-                        <i data-lucide="bookmark-plus" class="w-3.5 h-3.5 text-theme-accent"></i>
-                        <span>Mark</span>
-                    </button>
-                    <button id="btn-immersion-back" class="flex items-center gap-1 px-2 py-1 rounded-full hover:bg-theme-main font-medium transition" title="Go back to marked spot (Alt+B)">
-                        <i data-lucide="undo-2" class="w-3.5 h-3.5 text-theme-accent"></i>
-                        <span>Back</span>
-                    </button>
-                    <button id="btn-immersion-spa" class="flex items-center gap-1 px-2.5 py-1 rounded-full hover:bg-theme-main font-medium text-emerald-600 transition" title="Take a Seated &amp; Far-Horizon Eye Break">
-                        <i data-lucide="trees" class="w-3.5 h-3.5"></i>
-                        <span>Eye Break</span>
-                    </button>
-                    <button id="btn-immersion-top" class="flex items-center gap-1 px-2.5 py-1 rounded-full hover:bg-theme-main font-medium transition" title="Go Back to Top of Document">
-                        <i data-lucide="arrow-up" class="w-3.5 h-3.5 text-theme-accent"></i>
-                        <span>Top</span>
                     </button>
                     <button id="btn-immersion-zoom-out" class="p-1 rounded-full hover:bg-theme-main" title="Zoom Out">
                         <i data-lucide="minus" class="w-3.5 h-3.5"></i>
@@ -7934,7 +7914,6 @@ for (CompanyGroup companyGroup : companyGroups) {
             if (onIcon) onIcon.classList.toggle('hidden', !state.tocPinned);
 
             document.getElementById('btn-toggle-toc')?.classList.toggle('border-amber-500', state.tocPinned || tocHoverOpen);
-            document.getElementById('btn-immersion-toc')?.classList.toggle('bg-theme-main', state.tocPinned || tocHoverOpen);
         }
 
         function clearTocCloseTimer() {
@@ -8840,16 +8819,14 @@ for (CompanyGroup companyGroup : companyGroups) {
             bindTocHoverSource(document.getElementById('btn-toggle-toc'), 'header');
             bindTocHoverSource(document.getElementById('toc-hover-tab'), 'tab');
             bindTocHoverSource(tocSidebar, 'sidebar');
-            bindTocHoverSource(document.getElementById('btn-immersion-toc'), 'immersion');
 
             document.getElementById('btn-toggle-toc').addEventListener('click', toggleTocPinFromButton);
-            document.getElementById('btn-immersion-toc').addEventListener('click', toggleTocPinFromButton);
             document.getElementById('toc-hover-tab').addEventListener('click', toggleTocPinFromButton);
             document.getElementById('btn-toc-pin-mode')?.addEventListener('click', toggleTocPinFromButton);
             document.getElementById('btn-close-toc').addEventListener('click', () => setTocPinned(false));
             document.addEventListener('click', (e) => {
                 if (state.tocPinned || !tocHoverOpen) return;
-                if (e.target.closest('#toc-sidebar') || e.target.closest('#btn-toggle-toc') || e.target.closest('#toc-hover-tab') || e.target.closest('#btn-immersion-toc')) return;
+                if (e.target.closest('#toc-sidebar') || e.target.closest('#btn-toggle-toc') || e.target.closest('#toc-hover-tab')) return;
                 closeTocHoverNow();
             });
 
@@ -8868,7 +8845,6 @@ for (CompanyGroup companyGroup : companyGroups) {
             const scrollToTopFn = () => previewScrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
             document.getElementById('btn-toc-scroll-top')?.addEventListener('click', scrollToTopFn);
             document.getElementById('btn-back-to-top')?.addEventListener('click', scrollToTopFn);
-            document.getElementById('btn-immersion-top')?.addEventListener('click', scrollToTopFn);
 
             // Editor Toggle
             document.getElementById('btn-toggle-editor').addEventListener('click', () => {
@@ -9184,7 +9160,6 @@ for (CompanyGroup companyGroup : companyGroups) {
 
             // Eye Spa & Far-Horizon Nature Sanctuary Listeners
             document.getElementById('btn-open-eye-spa').addEventListener('click', openEyeSpa);
-            document.getElementById('btn-immersion-spa').addEventListener('click', openEyeSpa);
             document.getElementById('btn-close-eye-spa').addEventListener('click', closeEyeSpa);
             document.getElementById('btn-bottom-return-reading').addEventListener('click', closeEyeSpa);
             document.getElementById('btn-spa-audio').addEventListener('click', toggleSpaNatureAudio);
@@ -9382,8 +9357,6 @@ for (CompanyGroup companyGroup : companyGroups) {
             // Temporary Reading Anchor Mark & Go Back Handlers
             document.getElementById('btn-anchor-mark').addEventListener('click', () => markReadingAnchor());
             document.getElementById('btn-anchor-back').addEventListener('click', () => jumpToReadingAnchor());
-            document.getElementById('btn-immersion-mark').addEventListener('click', () => markReadingAnchor());
-            document.getElementById('btn-immersion-back').addEventListener('click', () => jumpToReadingAnchor());
             document.getElementById('btn-floating-anchor-back').addEventListener('click', () => jumpToReadingAnchor());
             document.getElementById('btn-floating-anchor-clear').addEventListener('click', () => clearReadingAnchor());
             document.getElementById('btn-pin-bookmark').addEventListener('click', () => markReadingAnchor());
@@ -9676,8 +9649,7 @@ ${previewContent.innerHTML}
                 immersion: {
                     barVisible: !!document.getElementById('immersion-floating-bar') && !document.getElementById('immersion-floating-bar').classList.contains('hidden'),
                     buttons: Array.from(document.querySelectorAll('#immersion-floating-bar button')).map(b => b.id),
-                    exitLabel: document.getElementById('btn-exit-immersion')?.textContent.trim(),
-                    topButtonExists: !!document.getElementById('btn-immersion-top')
+                    exitLabel: document.getElementById('btn-exit-immersion')?.textContent.trim()
                 },
                 dom: {
                     notesPanel: !!panel,

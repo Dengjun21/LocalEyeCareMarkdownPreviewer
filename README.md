@@ -107,7 +107,7 @@ If you stay in Eye Spa for **at least 5 seconds**, your **actual elapsed rest ti
 
 ### 5. Right-Click Radial Quick-Tools Wheel
 
-Right-click anywhere in the preview pane to summon a circular sector wheel with 8 built-in high-frequency tools:
+Right-click anywhere in the preview pane — including inside Immersion mode — to summon a circular sector wheel with 8 built-in high-frequency tools:
 
 `Top` (scroll to top) · `Water` (log water, with pending badge) · `Mark` (set reading anchor) · `Index` (toggle/pin TOC) · `Bottom` (scroll to bottom) · `Find` (find in document) · `Back` (jump to anchor, dimmed when none) · `Eye Spa`
 
@@ -151,7 +151,7 @@ The `Notes` panel collects all your quotes and thoughts. Click `Export Notes` to
 - **`Paste & Immerse`**: reads Markdown from your clipboard → replaces the current document → enters full-screen Immersion mode automatically (if the browser blocks background clipboard access, a fallback modal prompts you to press `Ctrl + V`).
 - **Flexible import**: click `Open` to pick a local `.md` / `.markdown` / `.txt` file, or simply **drag and drop** a file into the window.
 - **Split-pane editor**: live Markdown source editor on the left, instant preview on the right, with a draggable divider; click `Editor` to hide the source pane for pure reading.
-- **Immersion mode**: `Ctrl + Right-Click` or the `Immersion` button hides the header and distractions, with a floating bottom bar (zoom, back to top, eye rest, exit, etc.).
+- **Immersion mode**: `Ctrl + Right-Click` or the `Immersion` button hides the header and distractions. The slim floating bottom bar keeps only what the radial wheel does **not** have — `Listen` (TTS), `Notes`, zoom (`- % +`), and `Exit`. Tools already on the wheel (`Top`, `Mark`, `Back`, `Index`, `Eye Spa`) are intentionally not duplicated on the bar: just right-click in the preview to open the 8-tool wheel (or use `Alt + M` / `Alt + B` and the left TOC hover tab).
 - **Temporary reading anchor (Mark / Back)**: `Alt + M` drops a marker at your current spot so you can jump away and return anytime with `Alt + B` (a floating pill also offers quick return).
 - **In-document find (`Ctrl + F`)**: previous/next match navigation, match highlighting, and match counts — works inside Immersion mode where native browser find may not.
 - **Clean-Speech text-to-speech (Listen)**: powered by the browser's built-in `speechSynthesis` engine, stripping Markdown syntax for clean narration; voice selection, rate (0.7–2x), pitch, skip-code-blocks (with optional spoken skip announcement), and auto-scroll to the spoken block. The floating player bar offers previous paragraph / play-pause / next paragraph / stop-reset, current-sentence preview, block counter, one-click Driving HUD switch, and **click-any-paragraph to jump narration there**.
