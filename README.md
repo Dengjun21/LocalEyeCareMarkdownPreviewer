@@ -1,8 +1,8 @@
-**简体中文（当前）** | [English](README.en.md)
+[简体中文](README.zh-CN.md) | **English (Current)**
 
 # EyeCare Markdown Previewer
 
-一个专为**长时间阅读 AI 生成的 Markdown 长文**设计的**护眼桌面阅读器**。单文件 HTML + 本地 `vendor/` 依赖，**100% 离线运行、零构建、零联网请求**，双击即可在现代浏览器中使用。
+An **eye-care desktop reading app** built for **reading long AI-generated Markdown documents comfortably**. Single HTML file + local `vendor/` dependencies — **100% offline, zero build step, zero network requests**. Just double-click to open it in any modern browser.
 
 ![HTML5](https://img.shields.io/badge/HTML5-Single%20File-e34f26?logo=html5&logoColor=white)
 ![Offline](https://img.shields.io/badge/Offline-100%25%20Local-2ea043)
@@ -11,173 +11,173 @@
 
 ---
 
-## 目录
+## Table of Contents
 
-- [为什么做这个](#为什么做这个)
-- [功能特性](#功能特性)
-- [快速开始](#快速开始)
-- [快捷键与鼠标手势](#快捷键与鼠标手势)
-- [目录结构](#目录结构)
-- [自定义与二次开发](#自定义与二次开发)
-- [使用须知与常见问题](#使用须知与常见问题)
-- [第三方依赖](#第三方依赖)
-
----
-
-## 为什么做这个
-
-直接拿浏览器或普通编辑器看 AI 输出的长篇 Markdown（技术方案、论文总结、代码解析、大表格），常常会遇到：
-
-- 白底刺眼、行长过宽、字距拥挤，看半小时眼睛就酸；
-- 宽表格横向滚动困难，往下滑几屏就忘了每一列是什么意思；
-- 想专注看内容，却总被打断，又缺乏科学的喝水与 20-20-20 护眼提醒；
-- 在线工具需要把文档上传到云端，隐私没保障，断网就不能用。
-
-**EyeCare Markdown Previewer** 把「护眼光照 + 人体工学排版 + 科学喝水/护眼提醒 + 长表格阅读优化 + AI 阅读辅助」全部装进一个离线 HTML 文件里，所有数据只留在你自己的电脑上。
+- [Why This Project](#why-this-project)
+- [Features](#features)
+- [Quick Start](#quick-start)
+- [Shortcuts and Mouse Gestures](#shortcuts-and-mouse-gestures)
+- [Project Structure](#project-structure)
+- [Customization and Development](#customization-and-development)
+- [Usage Notes and FAQ](#usage-notes-and-faq)
+- [Third-Party Dependencies](#third-party-dependencies)
 
 ---
 
-## 功能特性
+## Why This Project
 
-### 1. 护眼光照与 5 套主题
+Reading long AI-generated Markdown (technical proposals, paper summaries, code walkthroughs, huge tables) directly in a browser or a plain editor often leads to:
 
-- **5 套护眼配色**：`Warm Sepia`（暖纸棕，默认）、`Solarized Cream`（米黄）、`Sage Green`（鼠尾草绿）、`Soft Dark`（柔黑）、`Midnight Blue`（午夜蓝，Mermaid 图表自动切换暗色主题）。
-- **蓝光暖色滤镜**：顶栏滑块实时调节琥珀色暖光覆盖层强度。
-- **Backlight 复杂环境光稳定器**：
-  - 4 种一键环境预设：`Indoor Balanced`（室内均衡）、`Window Glare`（窗边眩光）、`Office Light`（办公室灯光）、`Dark Room Bias`（暗室背光）；
-  - 独立调节感知亮度（35%–100%）与对比度柔化（75%–115%）；
-  - `Ambient Bias Halo` 屏幕环境光晕缓冲、`Matte Paper Diffuser` 哑光纸纹防眩光开关。
+- Harsh white backgrounds, overly wide lines, and cramped letter spacing that tire your eyes within half an hour;
+- Wide tables that are painful to scroll horizontally — and after scrolling down a few screens you forget what each column means;
+- Constant context-switching when you just want to focus, with no scientific hydration or 20-20-20 eye-rest reminders;
+- Online tools requiring you to upload private documents to the cloud, or failing completely without internet.
 
-### 2. 人体工学排版与专注辅助（Reading Setup）
-
-- **4 种阅读字体**：Inter（现代无衬线）、Lora（书籍衬线）、Atkinson Hyperlegible（低视力/易读性优化）、JetBrains Mono（等宽），全部使用本地字体文件。
-- **精细排版参数**：字号（13–24px）、行高（1.35–2.3）、栏宽滑块 + 一键 `65ch` 黄金行长（附每行字符数估算）、`Anti-Crowding` 抗拥挤字距。
-- **视线追踪辅助**：
-  - `Reading Focus Ruler` 阅读聚焦尺（跟随鼠标高度，高度与透明度可调）；
-  - `Paragraph Spotlight` 段落聚光（高亮光标所在段落，即使鼠标停在页边空白处也生效）；
-  - `Bionic Reading Pace` 仿生阅读加粗引导；
-  - `Virtual Page Landmarks` 虚拟分页地标（可按 `#` / `##` / `###` 标题插入空间分隔，帮助大脑定位章节）。
-- **无级缩放**：`Ctrl + 滚轮` 以鼠标位置为中心缩放（60%–220%），也支持顶栏 `+` / `-` / `Reset`。
-
-### 3. 喝水与护眼：「待办提醒」和「每日统计」双轨独立
-
-既保留原有的小时级提醒待办，又新增每日饮水量与护眼时长统计，两者互不干扰：
-
-- **科学提醒排程**（按本地时钟、按时段去重）：
-  - 喝水（少量多次）：每天 `10:00`、`11:00`、`14:00`、`15:00`、`16:00`、`17:00`（工作时段 9–18 点内，避开午休 12–13 点与 18 点下班点），每次建议 150–200 ml；
-  - 护眼（20-20-20 法则）：`09:20–11:40` 与 `13:20–17:40` 内每 20 分钟一次（跳过 09:00 与 13:00 整点边界），提醒远眺约 6 米（20 英尺）并完整眨眼 20 秒。
-- **右侧待办卡片**：
-  - 未完成的提醒自动叠放累积，右上角角标显示剩余次数，**跨天不会自动清空**；
-  - **点击卡片**：完成 1 次最早待办，并同步按默认值记入今日统计；
-  - **点击卡片上的 `×`**：一次性清空该类全部待办，**不额外计入统计**。
-- **每日统计面板**（点击顶栏 `0ml · 0s` 统计按钮或右侧统计坞打开）：
-  - 进度条展示今日饮水量 / 目标、护眼休息秒数 / 目标，自动提示「还差多少 ml（约几杯）」；
-  - **手动打卡**：`+ 喝一杯`（默认 200 ml）、`+ 护眼打卡`（默认 20 秒）只记账、**不扣减待办提醒**；支持 `-1 杯` / `-1 次` 撤销最近一次；
-  - **明细管理**：今日每条打卡记录带时间戳，可单独删除某一条（不影响待办）；
-  - **历史参考**：近 7 天喝水量与护眼时长对比表及日均参考，历史数据保留最近 **30 天**；
-  - **可配置默认值与目标**：每杯 ml（默认 200，范围 50–1000）、每日饮水目标（默认 2000 ml）、单次护眼秒数（默认 20s）、每日护眼目标（默认 300s）；
-  - **每日自动重置**：每天 0 点自动清零「当日统计」重新开始累计，**绝不清空未完成的待办提醒**。
-
-### 4. Eye Spa 护眼放松空间
-
-全屏沉浸式森林湖泊视差景观 + 自然音效与提示音，内置 5 种护眼训练模式：
-
-1. `3D Depth-Focus` — 注视翡翠光球在深隧中缩放，远近交替调焦放松睫状肌（坐姿即可，无需窗边远眺）；
-2. `Close-Eyes Chime Spa` — 闭眼聆听柔和提示音引导吸气与呼气放松眼睑，20 秒双音提示完成（零视觉负担）；
-3. `Squeeze-Blink & Roll` — 挤眼促进睑板腺油脂分泌 + 眼球转动（缓解干眼刺痛）；
-4. `Figure-8 Stretch` — 8 字形眼球追踪拉伸；
-5. `Desk Palming` — 搓热掌心捂眼遮光放松。
-
-在 Eye Spa 中累计停留满 5 秒后关闭，**实际休息秒数会自动计入今日护眼统计**。
-
-### 5. 右键环形快捷工具盘（Radial Menu）
-
-在阅读区右键即可唤出圆形扇区工具盘，默认集成 8 个高频工具：
-
-`Top`（回顶部） · `Water`（喝水打卡，带待办角标） · `Mark`（标记位置） · `Index`（目录展开/固定） · `Bottom`（到底部） · `Find`（文内查找） · `Back`（跳回标记，未标记时置灰） · `Eye Spa`
-
-支持两种顺手的手势：
-
-- **快速点一下右键**：工具盘停在光标处，随后用左键点击想要的扇区；
-- **按住右键拖动**：移动鼠标实时高亮扇区，松开右键立即执行（拖回中心圆内或盘外松开则取消）。
-
-关闭方式：点击中心 `×`、点击盘外任意处、滚动页面或按 `Esc`。
-
-### 6. 目录 Index（悬停即现，移开收起）
-
-- 鼠标移到左上角 `Index` 按钮（或折叠侧边区域）即**自动展开目录浮层**，鼠标移开**自动收起**，不挤占阅读宽度；
-- 点击 `Index` 按钮可**固定/取消固定**目录侧边栏，固定后可通过分隔条调整编辑区宽度；
-- 内置目录搜索框（`Jump to section...`），支持按关键词快速跳转章节；
-- 滚动时自动高亮当前章节（Scroll Spy），角标实时显示标题数量，支持 CJK 中文标题锚点。
-
-### 7. 长表格阅读优化（表头吸顶 + 列管理）
-
-- **表头吸顶（Sticky Header）**：纵向滚动长表格时，表头悬浮固定在阅读区顶部跟随显示；横向滚动表格时表头同步平移；滚动到表格末尾时表头自然向上让位，不会遮挡下一节内容；列宽、换行、缩放实时同步。吸顶浮层独立于正文 DOM，不污染导出与打印内容。
-- **列显示管理**：点击表头 `×` 快速隐藏某列，或通过 `Columns (n)` 面板用标签芯片随时勾选恢复；至少保留 1 列可见。
-- **拖拽调宽**：直接拖动单元格之间的竖向边框调整列宽。
-- **`Wrap: On/Off`**：一键切换「单元格自动换行」与「单行不换行横向滚动」，宽表数据表也能轻松看全。
-- **`Copy Table`**：一键将当前**可见列**复制为制表符分隔文本（TSV），可直接粘贴进 Excel / 飞书 / 腾讯文档。
-- **`Reset`**：一键恢复所有隐藏列与默认列宽。
-
-### 8. 划词工具栏、高亮与 AI 笔记（Notes）
-
-选中正文任意文字，自动弹出划词工具条：
-
-- **朗读**：朗读选中的词句；
-- **聚焦（Focus）**：聚光当前选中段落、压暗其余内容（`Esc` 清除）；
-- **高亮（Highlight）**：添加持久化彩色标记（刷新后保留，点击高亮处可移除）；
-- **复制（Copy）**：复制选中文字；
-- **记笔记（Note）**：将选中摘录收入右侧 `Notes` 面板并附加自己的批注。
-
-`Notes` 面板集中管理所有摘录与想法，点击 `Export Notes`（或面板导出按钮）可导出为**适合直接发给 AI Agent 的 Markdown 文件**（`eyecare-reading-notes.md`），方便让 AI 针对你的疑问二次解答。整篇替换文档时笔记会自动清理并提示，避免串文档混淆。
-
-### 9. AI 阅读流与多媒体渲染
-
-- **`Paste & Immerse` 一键剪贴板沉浸阅读**：读取剪贴板里的 AI Markdown → 替换当前文档 → 自动进入全屏沉浸模式（若浏览器拦截后台剪贴板权限，会弹出 `Ctrl + V` 兜底粘贴框）。
-- **多种导入方式**：点击 `Open` 选择本地 `.md` / `.markdown` / `.txt` 文件，或直接把文件**拖进窗口**。
-- **双栏编辑器**：左侧 Markdown 源码实时编辑、右侧即时渲染，分隔条可拖拽调宽；点击 `Editor` 隐藏源码栏纯享阅读。
-- **沉浸模式（Immersion）**：`Ctrl + 右键` 或点击 `Immersion` 一键隐藏顶栏与多余 UI，底部提供悬浮控制条（缩放、回顶部、护眼休息、退出等）。
-- **临时阅读锚点（Mark / Back）**：`Alt + M` 在当前位置插旗标记，去查别的章节后按 `Alt + B` 一键跳回，浮动胶囊随时可返回。
-- **文内查找（`Ctrl + F`）**：支持上一个/下一个结果跳转、命中高亮计数，不依赖浏览器原生查找（沉浸模式下也能用）。
-- **Clean-Speech 语音朗读（Listen）**：基于系统 `speechSynthesis` 语音引擎，过滤 Markdown 标记符号朗读纯净文本；支持选择系统音色、语速（0.7–2x）与音调、跳过代码块（可选语音提示）、自动滚动跟随朗读段落；底部悬浮播放条提供上一段 / 播放暂停 / 下一段 / 停止重置、当前句预览与段落计数，支持一键切换 Driving HUD，也可以直接点击正文任意段落跳转朗读位置。
-- **Driving HUD 免提驾驶看板**：超大字体与超大触控按钮的行车朗读界面，解放双眼。
-- **富文本渲染**：
-  - **Mermaid 图表**：流程图、时序图、甘特图等离线渲染，支持一键全屏放大查看、深浅色主题自适应；
-  - **代码块**：Highlight.js 语法高亮、行号显示、一键复制代码，以及**变量交互追踪**（鼠标悬停代码变量高亮所有同名出现位置，点击固定追踪并在头部显示 `Pinned: 变量名 ×次数`）；
-  - **KaTeX 数学公式**：支持 `$...$` 行内公式与 `$$...$$` 块级公式（含中文混合排版兼容），块级公式右上角一键复制 LaTeX 源码。
-
-### 10. 导出与本地持久化
-
-- **导出格式**：
-  - `Download .md`：导出当前 Markdown 源码；
-  - `Export HTML`：导出带内联排版样式的独立 HTML 文档；
-  - `Print / Save PDF`：调用浏览器打印另存为 PDF（已适配 `@media print`，自动隐藏工具栏、悬浮按钮、吸顶表头浮层与右键菜单）；
-  - `Export Notes`：导出摘录与批注 Markdown。
-- **本地自动保存**：文档内容、主题与排版设置、喝水/护眼统计与待办、笔记、高亮、阅读位置设置等均保存在浏览器 `localStorage`（键名 `eyecare_md_state_v2`），刷新或重启浏览器自动恢复，全程不经过任何服务器。
+**EyeCare Markdown Previewer** packs **eye-care lighting + ergonomic typography + smart hydration/eye-rest reminders + long-table reading aids + AI reading tools** into a single offline HTML file. All your data stays on your own machine.
 
 ---
 
-## 快速开始
+## Features
 
-### 环境要求
+### 1. Eye-Care Lighting and 5 Themes
 
-- 一台安装有现代桌面浏览器的电脑（推荐 **Microsoft Edge** 或 **Google Chrome** 最新版；Windows 下已针对 Chromium 右键事件时序做专门适配）。
-- **不需要** Node.js、npm、Python 或任何本地服务器。
+- **5 eye-care color themes**: `Warm Sepia` (default warm paper brown), `Solarized Cream`, `Sage Green`, `Soft Dark`, and `Midnight Blue` (Mermaid diagrams automatically switch to a dark theme on dark backgrounds).
+- **Blue-light warmth filter**: a header slider adjusts an amber warm-light overlay in real time.
+- **Backlight — Complex Lighting Stabilizer**:
+  - 4 one-click environment presets: `Indoor Balanced`, `Window Glare`, `Office Light`, and `Dark Room Bias`;
+  - Independent controls for perceived brightness (35%–100%) and contrast softening (75%–115%);
+  - `Ambient Bias Halo` screen halo cushion and `Matte Paper Diffuser` anti-glare paper-grain toggle.
 
-### 方式一：下载 ZIP（最简单）
+### 2. Ergonomic Typography and Focus Aids (Reading Setup)
 
-1. 打开仓库页面，点击右上角绿色 **`Code`** → **`Download ZIP`**。
-2. 解压到任意文件夹，**保持 `app.html` 和 `vendor/` 文件夹在同一目录下**。
-3. 双击 `app.html`，用 Edge 或 Chrome 打开即可离线使用。
+- **4 reading fonts**: Inter (clean sans-serif), Lora (book serif), Atkinson Hyperlegible (low-vision / legibility optimized), and JetBrains Mono (monospace) — all loaded from local font files.
+- **Fine-grained typography**: font size (13–24px), line height (1.35–2.3), column-width slider + one-click `65ch` optimal line length (with estimated characters-per-line readout), and `Anti-Crowding` letter spacing.
+- **Eye-tracking aids**:
+  - `Reading Focus Ruler` (follows cursor height; adjustable height and opacity);
+  - `Paragraph Spotlight` (highlights the paragraph at the cursor's vertical position, working even in side margins and between paragraphs);
+  - `Bionic Reading Pace` (bolds initial letters to guide reading flow);
+  - `Virtual Page Landmarks` (adds spatial page dividers at `#` / `##` / `###` headings to help your brain map where topics sit).
+- **Smooth zoom**: `Ctrl + Scroll` zooms centered on the mouse position (60%–220%), or use the header `+` / `-` / `Reset` buttons.
 
-### 方式二：Git 克隆
+### 3. Hydration & Eye Rest: Decoupled "Pending Reminders" and "Daily Stats"
+
+Keeps the original clock-based reminder backlog intact while adding daily water-intake and eye-rest statistics — the two tracks never interfere with each other:
+
+- **Science-based reminder schedule** (local clock, deduplicated per time slot):
+  - Water (small frequent sips): every day at `10:00`, `11:00`, `14:00`, `15:00`, `16:00`, `17:00` (within 9–18 work hours, skipping the 12–13 lunch break and 18:00 end-of-day), 150–200 ml per serving;
+  - Eye rest (20-20-20 rule): every 20 minutes during `09:20–11:40` and `13:20–17:40` (skipping the exact 09:00 and 13:00 boundaries), reminding you to look ~6 m (20 ft) away and blink fully for 20 seconds.
+- **Floating reminder cards (right side)**:
+  - Missed/uncompleted reminders stack and accumulate with a badge showing the pending count; **they are never auto-cleared across days**;
+  - **Click the card**: completes the 1 oldest pending reminder and logs one default serving into today's stats;
+  - **Click `×` on the card**: clears all pending reminders of that type at once **without adding extra entries to your stats**.
+- **Daily wellness panel** (open via the `0ml · 0s` header button or the right-side wellness dock):
+  - Progress bars for today's water intake / goal and eye-rest seconds / goal, with smart hints like how many ml (and roughly how many cups) remain;
+  - **Manual check-ins**: `+ 喝一杯` (default 200 ml) and `+ 护眼打卡` (default 20s) only log to stats and **never reduce pending reminders**; `-1 杯` / `-1 次` undo the latest entry;
+  - **Today's log**: every check-in has a timestamp and can be deleted individually (without affecting pending reminders);
+  - **History reference**: last 7 days' water vs. eye-rest table with daily averages; history is kept for the last **30 days**;
+  - **Configurable defaults & goals**: ml per cup (default 200, range 50–1000), daily water goal (default 2000 ml), seconds per eye break (default 20s), daily eye-rest goal (default 300s);
+  - **Automatic daily rollover**: at midnight local time, today's accumulated stats reset to zero while **pending reminders are never cleared**.
+
+### 4. Eye Spa Sanctuary
+
+Full-screen immersive forest-and-lake parallax scenery with nature sounds and chimes, featuring 5 guided eye-care modes:
+
+1. `3D Depth-Focus` — watch an emerald orb shrink and expand in a depth tunnel, alternating near/far focus to relax the ciliary muscle (done seated, no window needed);
+2. `Close-Eyes Chime Spa` — close your eyes and follow soft chimes for inhale/exhale relaxation, with a double-chime cue after 20 seconds (zero visual strain);
+3. `Squeeze-Blink & Roll` — gentle eyelid squeezing to stimulate meibomian oil flow plus slow eye rolls (relieves dry-eye stinging);
+4. `Figure-8 Stretch` — smooth-pursuit figure-8 tracking with head still to stretch extraocular muscles;
+5. `Desk Palming` — rub palms warm and cup them over closed eyes for darkness rest.
+
+If you stay in Eye Spa for **at least 5 seconds**, your **actual elapsed rest time is automatically added to today's eye-rest stats** when you close it.
+
+### 5. Right-Click Radial Quick-Tools Wheel
+
+Right-click anywhere in the preview pane to summon a circular sector wheel with 8 built-in high-frequency tools:
+
+`Top` (scroll to top) · `Water` (log water, with pending badge) · `Mark` (set reading anchor) · `Index` (toggle/pin TOC) · `Bottom` (scroll to bottom) · `Find` (find in document) · `Back` (jump to anchor, dimmed when none) · `Eye Spa`
+
+Two natural ways to use it:
+
+- **Quick right-click**: the wheel stays open under your cursor; left-click the sector you want;
+- **Press-hold right-click and drag**: move the mouse to highlight sectors live and release the right button to execute immediately (release inside the center hub or outside the wheel to cancel).
+
+To close: click the center `×`, click outside the wheel, scroll the page, or press `Esc`.
+
+### 6. Index Sidebar (Hover to Expand, Leave to Collapse)
+
+- Hovering over the top-left `Index` button (or collapsed side strip) **expands the TOC flyout automatically**, and moving the mouse away **collapses it automatically** without shrinking your reading width;
+- Clicking `Index` **pins/unpins** the TOC sidebar; while pinned, the divider lets you resize the editor pane;
+- Built-in TOC search (`Jump to section...`) for instant keyword section jumps;
+- Scroll Spy highlights the active heading as you scroll, a badge shows the heading count, and CJK heading anchors are supported.
+
+### 7. Long-Table Reading (Sticky Header + Column Management)
+
+- **Sticky table header**: when scrolling down a long table, its header floats pinned at the top of the preview pane; scrolling the table horizontally translates the header in sync; near the bottom of the table the header smoothly pushes up out of the way; column widths, wrapping, and zoom stay synchronized in real time. The floating header lives outside the article DOM, so exports and printing stay clean.
+- **Column visibility**: click a header `×` to hide a column quickly, or use `Columns (n)` chips to toggle columns back on at any time (at least one column always stays visible).
+- **Drag to resize**: drag vertical cell borders directly to resize column widths.
+- **`Wrap: On/Off`**: switch between wrapped cell text and single-line horizontal scrolling for wide data sheets.
+- **`Copy Table`**: copies the currently **visible columns** as tab-separated values (TSV), ready to paste straight into Excel, Google Sheets, Feishu/Lark, etc.
+- **`Reset`**: restores all hidden columns and resets manual column widths.
+
+### 8. Selection Toolbar, Highlights, and AI-Ready Notes
+
+Selecting any text in the preview pops up a floating toolbar:
+
+- **Speak**: reads the selected words aloud;
+- **Focus**: spotlights the selected paragraph and dims everything else (`Esc` to clear);
+- **Highlight**: adds a persistent colored highlight (kept after reload; click the highlight to remove it);
+- **Copy**: copies the selected text;
+- **Note**: captures the quote into the `Notes` panel where you can write your own comment.
+
+The `Notes` panel collects all your quotes and thoughts. Click `Export Notes` to export them as a **Markdown file formatted for AI agents** (`eyecare-reading-notes.md`), making it easy to hand your questions back to an AI for follow-up answers. Replacing the whole document automatically clears old notes with a toast notification to prevent cross-document mix-ups.
+
+### 9. AI Reading Workflow and Rich Rendering
+
+- **`Paste & Immerse`**: reads Markdown from your clipboard → replaces the current document → enters full-screen Immersion mode automatically (if the browser blocks background clipboard access, a fallback modal prompts you to press `Ctrl + V`).
+- **Flexible import**: click `Open` to pick a local `.md` / `.markdown` / `.txt` file, or simply **drag and drop** a file into the window.
+- **Split-pane editor**: live Markdown source editor on the left, instant preview on the right, with a draggable divider; click `Editor` to hide the source pane for pure reading.
+- **Immersion mode**: `Ctrl + Right-Click` or the `Immersion` button hides the header and distractions, with a floating bottom bar (zoom, back to top, eye rest, exit, etc.).
+- **Temporary reading anchor (Mark / Back)**: `Alt + M` drops a marker at your current spot so you can jump away and return anytime with `Alt + B` (a floating pill also offers quick return).
+- **In-document find (`Ctrl + F`)**: previous/next match navigation, match highlighting, and match counts — works inside Immersion mode where native browser find may not.
+- **Clean-Speech text-to-speech (Listen)**: powered by the browser's built-in `speechSynthesis` engine, stripping Markdown syntax for clean narration; voice selection, rate (0.7–2x), pitch, skip-code-blocks (with optional spoken skip announcement), and auto-scroll to the spoken block. The floating player bar offers previous paragraph / play-pause / next paragraph / stop-reset, current-sentence preview, block counter, one-click Driving HUD switch, and **click-any-paragraph to jump narration there**.
+- **Hands-Free Driving HUD**: oversized typography and large touch targets for eyes-free listening (e.g., while walking or driving).
+- **Rich content rendering**:
+  - **Mermaid diagrams**: flowcharts, sequence diagrams, Gantt charts, etc. rendered offline, with one-click fullscreen view and light/dark theme awareness;
+  - **Code blocks**: Highlight.js syntax highlighting, line numbers, one-click copy, and **interactive variable trace** (hover a variable to highlight all its occurrences; click to pin the trace with a header badge showing `Pinned: name ×count`);
+  - **KaTeX math**: inline `$...$` and block `$$...$$` LaTeX formulas (with CJK mixed-text compatibility), plus one-click copy of LaTeX source on block formulas.
+
+### 10. Export and Local Persistence
+
+- **Export formats**:
+  - `Download .md`: exports current Markdown source;
+  - `Export HTML`: exports a standalone HTML document with inline typography styles;
+  - `Print / Save PDF`: uses browser print to save as PDF (`@media print` rules hide toolbars, floating buttons, sticky header overlays, and the radial menu);
+  - `Export Notes`: exports captured quotes and comments as Markdown.
+- **Automatic local save**: document content, theme and typography settings, wellness stats and pending reminders, notes, highlights, and reading preferences are saved in the browser's `localStorage` (key `eyecare_md_state_v2`) and restored on reload or restart. Nothing is ever sent to any server.
+
+---
+
+## Quick Start
+
+### Requirements
+
+- A desktop computer with a modern browser (latest **Microsoft Edge** or **Google Chrome** recommended; specifically tuned for Windows Chromium right-click event timing).
+- **No** Node.js, npm, Python, or local web server required.
+
+### Option 1: Download ZIP (Easiest)
+
+1. Open the repository page on GitHub and click the green **`Code`** button → **`Download ZIP`**.
+2. Extract the archive anywhere, **keeping `app.html` and the `vendor/` folder in the same directory**.
+3. Double-click `app.html` to open it in Edge or Chrome and read offline immediately.
+
+### Option 2: Git Clone
 
 ```bash
 git clone https://github.com/Dengjun21/LocalEyeCareMarkdownPreviewer.git
 cd LocalEyeCareMarkdownPreviewer
 ```
 
-然后用浏览器直接打开 `app.html`（Windows 下也可以执行 `start app.html`）：
+Then open `app.html` directly in your browser (on Windows you can run `start app.html`):
 
 ```bash
 # Windows (Git Bash / CMD / PowerShell)
@@ -190,144 +190,144 @@ open app.html
 xdg-open app.html
 ```
 
-> **重要**：`vendor/` 目录包含全部本地 JS、CSS 和字体文件，是离线运行的必要条件。单独把 `app.html` 复制到没有 `vendor/` 的目录会导致样式和渲染库失效。请连同 `vendor/` 一起拷贝，或使用 ZIP 完整解压。
+> **Important**: the `vendor/` directory holds all local JS, CSS, and font assets and is required for offline use. Copying `app.html` alone into a folder without `vendor/` will break styling and rendering libraries. Always copy them together or use the full ZIP archive.
 
 ---
 
-## 快捷键与鼠标手势
+## Shortcuts and Mouse Gestures
 
-| 操作 | 功能 |
+| Action | Effect |
 | --- | --- |
-| 预览区 **右键单击** | 唤出环形快捷工具盘（随后左键点选扇区） |
-| 预览区 **按住右键拖动后松开** | 滑动瞄准扇区并立即执行；拖回圆心或盘外松开取消 |
-| **`Ctrl + 右键`**（`Cmd + 右键`） | 进入 / 退出沉浸模式（Immersion） |
-| **`Shift + 右键`** | 保留浏览器原生右键菜单（普通输入框内右键同样保留原生菜单） |
-| **`Ctrl + 滚轮`**（`Cmd + 滚轮`） | 以鼠标所在位置为中心放大 / 缩小预览（60%–220%） |
-| **`Alt + M`** | Mark：在当前阅读位置设置临时锚点 |
-| **`Alt + B`** | Back：跳回 Mark 标记的阅读位置 |
-| **`Ctrl + F`**（`Cmd + F`） | 打开文内查找栏（光标在源码编辑器内时保留编辑器自身行为） |
-| **`Enter` / `Space`**（聚焦提醒卡片时） | 完成 1 次对应待办提醒并计入统计 |
-| **`Esc`** | 关闭右键工具盘 / 统计面板 → 关闭查找栏、笔记面板、聚焦模式、浮层 → 退出沉浸模式（逐级响应，不会误退） |
+| **Right-click** in preview | Open the radial quick-tools wheel (then left-click a sector) |
+| **Press-hold right-click, drag, release** in preview | Aim at a sector and execute on release; release on center hub or outside to cancel |
+| **`Ctrl + Right-Click`** (`Cmd + Right-Click`) | Enter / exit Immersion mode |
+| **`Shift + Right-Click`** | Keep the browser's native context menu (right-click inside text inputs also keeps the native menu) |
+| **`Ctrl + Scroll`** (`Cmd + Scroll`) | Zoom preview centered on mouse position (60%–220%) |
+| **`Alt + M`** | Mark: set temporary reading anchor at current position |
+| **`Alt + B`** | Back: jump back to the Mark anchor |
+| **`Ctrl + F`** (`Cmd + F`) | Open in-document find bar (when cursor is in the source editor, default editor behavior is kept) |
+| **`Enter` / `Space`** (when a reminder card is focused) | Complete 1 pending reminder and log it to stats |
+| **`Esc`** | Close radial wheel / wellness panel → close find bar, notes panel, focus mode, and overlays → exit Immersion mode (handled step by step, never exits the wrong thing) |
 
 ---
 
-## 目录结构
+## Project Structure
 
 ```text
 LocalEyeCareMarkdownPreviewer/
-├── app.html                          # 主程序：单文件包含全部 HTML / CSS / JS 逻辑与内联样式
-├── localize-vendor.ps1               # 可选工具：把 HTML 中的已知 CDN 链接替换回本地 vendor/ 路径
-├── vendor/                           # 离线依赖目录（必需，勿删）
-│   ├── tailwind.min.js               # Tailwind CSS 运行时
-│   ├── lucide.min.js                 # Lucide SVG 图标库
-│   ├── marked.min.js                 # Markdown 解析器
-│   ├── mermaid.min.js                # Mermaid 图表渲染引擎
-│   ├── highlight.min.js              # Highlight.js 代码高亮核心
-│   ├── highlight-github.min.css      # 浅色代码高亮主题
-│   ├── highlight-github-dark.min.css # 深色代码高亮主题
-│   ├── katex.min.js                  # KaTeX 数学公式渲染核心
-│   ├── katex.min.css                 # KaTeX 公式样式
-│   ├── google-fonts.css              # 本地化 Google Fonts 样式声明
-│   └── fonts/                        # 本地字体文件（woff2 / woff / ttf）
-├── .gitignore                        # 忽略 *.bak 备份与系统垃圾文件
-├── README.md                         # 简体中文说明文档（仓库首页默认展示，本文件）
-└── README.en.md                      # English README（点击顶部链接一键切换）
+├── app.html                          # Main app: single HTML file containing all HTML / CSS / JS logic and inline styles
+├── localize-vendor.ps1               # Optional tool: rewrites known CDN URLs in HTML back to local vendor/ paths
+├── vendor/                           # Offline dependency folder (required, do not delete)
+│   ├── tailwind.min.js               # Tailwind CSS runtime
+│   ├── lucide.min.js                 # Lucide SVG icon library
+│   ├── marked.min.js                 # Markdown parser
+│   ├── mermaid.min.js                # Mermaid diagram rendering engine
+│   ├── highlight.min.js              # Highlight.js syntax highlighting core
+│   ├── highlight-github.min.css      # Light code highlight theme
+│   ├── highlight-github-dark.min.css # Dark code highlight theme
+│   ├── katex.min.js                  # KaTeX math rendering core
+│   ├── katex.min.css                 # KaTeX formula styles
+│   ├── google-fonts.css              # Localized Google Fonts CSS declarations
+│   └── fonts/                        # Local font files (woff2 / woff / ttf)
+├── .gitignore                        # Ignores *.bak backups and OS junk files
+├── README.md                         # English README (this file; default on repo home)
+└── README.zh-CN.md                   # Simplified Chinese README (switch via the top link)
 ```
 
 ---
 
-## 自定义与二次开发
+## Customization and Development
 
-### 给右键工具盘添加新工具
+### Adding New Tools to the Radial Menu
 
-右键工具盘由 `app.html` 中的 **`RADIAL_MENU_ITEMS`** 数组统一驱动。只需在数组里新增一项配置，扇区数量和角度就会**自动均分**，无需手写 SVG 角度：
+The radial wheel is driven by a single **`RADIAL_MENU_ITEMS`** array in `app.html`. Just append one config object — sector count and angles are **automatically evenly distributed** with no manual SVG math needed:
 
 ```js
 {
-    id: 'my-tool',               // 唯一 ID
-    label: 'MyTool',             // 扇区文字（也可传 () => string 动态函数）
-    icon: 'sparkles',            // 本地 Lucide 图标名
-    hint: '点击执行我的自定义工具', // 底部提示条文字（支持字符串或函数）
-    // badge: () => 3,           // 可选：右上角角标内容（返回空/0 则不显示）
-    // dimmed: () => false,      // 可选：是否置灰禁用态（例如无标记时的 Back）
+    id: 'my-tool',                    // Unique ID
+    label: 'MyTool',                  // Sector label (string or () => string for dynamic text)
+    icon: 'sparkles',                 // Local Lucide icon name
+    hint: 'Click to run my custom tool', // Bottom tip-bar text (string or function)
+    // badge: () => 3,                // Optional: top-right badge content (empty/0 hides it)
+    // dimmed: () => false,           // Optional: dimmed/disabled appearance (e.g. Back when no anchor is set)
     run: () => {
-        // 在这里写点击后要执行的逻辑
+        // Code to run when the item is chosen
         previewScrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
     }
 }
 ```
 
-也可以在浏览器控制台动态扩展（调试或临时加工具很方便）：
+You can also extend it dynamically from the browser console (handy for testing or temporary tools):
 
 ```js
 EyeCareRadialMenu.items.push({
     id: 'hello',
     label: 'Hello',
     icon: 'star',
-    hint: '自定义测试工具',
+    hint: 'Custom test tool',
     run: () => alert('Hello from radial menu!')
 });
 EyeCareRadialMenu.rebuild();
 ```
 
-`window.EyeCareRadialMenu` 暴露了 `items`、`open(x, y)`、`close()`、`rebuild()` 四个接口。
+`window.EyeCareRadialMenu` exposes four members: `items`, `open(x, y)`, `close()`, and `rebuild()`.
 
-### 用 `localize-vendor.ps1` 重新本地化 CDN 链接
+### Re-localizing CDN Links with `localize-vendor.ps1`
 
-如果你在修改 HTML 时加入了新的 CDN 链接（目前脚本支持 Tailwind、Lucide、marked、Mermaid、Highlight.js、KaTeX、Google Fonts），可以用随附的 PowerShell 脚本一键替换为本地 `vendor/` 相对路径。脚本是**幂等**的，重复执行不会产生多余修改：
+If you add new CDN links while editing the HTML (the script currently covers Tailwind, Lucide, marked, Mermaid, Highlight.js, KaTeX, and Google Fonts), the bundled PowerShell script rewrites them back to local `vendor/` relative paths. It is **idempotent**, so running it repeatedly causes no extra changes:
 
 ```powershell
-# 1. 干跑预览：只打印会替换哪些 URL，不修改文件
+# 1. Dry run: print what would be replaced without writing any file
 .\localize-vendor.ps1 -DryRun
 
-# 2. 正式替换当前目录下所有 HTML（排除 vendor/），首次写入前自动生成 .bak 备份
+# 2. Rewrite all HTML files in the current folder (excluding vendor/), creating a .bak backup first
 .\localize-vendor.ps1
 
-# 3. 只处理指定文件（或指定其他目录，加 -Recurse 递归子目录）
+# 3. Process a specific file (or another folder; add -Recurse for subfolders)
 .\localize-vendor.ps1 -Path ".\app.html"
 ```
 
-如需支持新的依赖：把对应库文件下载放进 `vendor/`（字体放 `vendor/fonts/`），并在脚本顶部的 `$Mappings` 表中仿照现有条目添加 `Pattern`（正则）与 `Replacement`（用 `{{VENDOR}}` 占位）即可。脚本会在结束时检测是否仍有未处理的已知 CDN 残留并以非零退出码告警。
+To support a new dependency: place its file into `vendor/` (fonts go into `vendor/fonts/`) and add an entry to the `$Mappings` table at the top of the script following the existing `Pattern` (regex) and `Replacement` (`{{VENDOR}}` placeholder) format. The script checks for leftover known CDN URLs at the end and exits with a non-zero code if any remain.
 
-### 内置调试报告 `__ecDebug()`
+### Built-in Diagnostic Report `__ecDebug()`
 
-遇到显示或交互异常时，在页面按 `F12` 打开浏览器控制台，输入并执行：
+If you run into display or interaction issues, press `F12` to open browser DevTools Console and run:
 
 ```js
 __ecDebug()
 ```
 
-会在控制台输出一份 JSON 诊断报告，涵盖阅读尺、笔记与高亮数量、划词工具栏、沉浸模式按钮、DOM 节点完整性和最近捕获的脚本错误（`window.__ecErrors`），方便排查问题或粘贴到 Issue 中反馈。
+It prints a JSON diagnostic report to the console covering the reading ruler, note and highlight counts, selection toolbar, Immersion floating bar, DOM node presence, and recent uncaught script errors (`window.__ecErrors`) — convenient for troubleshooting or pasting into a GitHub Issue.
 
 ---
 
-## 使用须知与常见问题
+## Usage Notes and FAQ
 
-1. **导出的 HTML 样式路径**
-   `Export HTML` 导出的文件通过相对路径 `vendor/katex.min.css` 与 `vendor/highlight-github.min.css` 引用公式与代码高亮样式。若把导出的 HTML 移到其他目录单独打开，建议将它放到与 `vendor/` 同级的目录中查看；若需要完全自包含、随处可发的文档，推荐使用 `Print / Save PDF`。
+1. **Stylesheet paths in exported HTML**
+   Files produced by `Export HTML` reference KaTeX and highlight.js styles via relative paths `vendor/katex.min.css` and `vendor/highlight-github.min.css`. If you move an exported HTML file elsewhere, place it in a folder that sits next to `vendor/`; for a completely self-contained document you can share anywhere, use `Print / Save PDF`.
 
-2. **数据存在哪里？换浏览器会同步吗？**
-   所有状态保存在当前浏览器的 `localStorage` 中，按来源隔离：`file://` 直接双击打开与 `http://localhost` 访问的存储互不相通，不同浏览器之间也不共享。**清理浏览器缓存/站点数据会清空本地记录**，重要文档和笔记请养成导出备份的习惯。
+2. **Where is my data stored? Does it sync across browsers?**
+   All state lives in the current browser's `localStorage`, isolated by origin: opening via `file://` and serving via `http://localhost` do **not** share storage, nor do different browsers. **Clearing browser site data wipes saved state**, so export important documents and notes regularly.
 
-3. **语音朗读没有声音或只有英文嗓音？**
-   `Listen` 调用的是操作系统/浏览器内置的语音合成引擎（Web Speech API），本身完全离线。可用音色取决于系统已安装的 TTS 语音包（例如 Windows 自带的 Microsoft 语音）。可在 `Listen` 右侧齿轮菜单的 `Voice` 下拉框中手动选择中文语音包。
+3. **No sound from `Listen`, or only English voices available?**
+   `Listen` uses the operating system's built-in speech synthesis voices through the Web Speech API and works fully offline. Available voices depend on the TTS language packs installed on your OS (e.g., Microsoft voices on Windows). Open the gear menu next to `Listen` and pick a voice matching your document's language in `Voice`.
 
-4. **电脑休眠后错过了整点提醒会疯狂弹窗吗？**
-   不会。提醒按固定时段槽位（`slotKey`）去重，每个排程时段最多生成 1 条待办，错过的时段不会堆积出几十条重复提醒；你可以随时在 Reading Setup 中取消勾选 `Water Break` / `Eye Rest` 关闭对应提醒。
+4. **Will reminders spam me after my computer wakes from sleep?**
+   No. Reminders are deduplicated by fixed time-slot keys (`slotKey`), so each scheduled slot produces at most 1 pending card and missed slots never pile up into dozens of duplicates. You can also uncheck `Water Break` or `Eye Rest` in Reading Setup anytime to turn a reminder off.
 
-5. **GitHub 上的文件名为什么不是 `index.html`？**
-   主入口文件名固定为简洁的 `app.html`，克隆或下载后双击即可运行。如果开启了 GitHub Pages，开启后直接访问 `https://<你的用户名>.github.io/LocalEyeCareMarkdownPreviewer/app.html` 即可在线使用（因为所有依赖都在同仓库的 `vendor/` 下）；若希望根路径 `/` 直接打开，自行复制一份 `index.html` 即可。
+5. **Why is the entry file named `app.html` instead of `index.html`?**
+   The main entry is named `app.html` for clarity and works by double-clicking after cloning or extracting. If you enable GitHub Pages, you can use it online right away at `https://<username>.github.io/LocalEyeCareMarkdownPreviewer/app.html` (all dependencies are served from the same repo's `vendor/` folder). If you want `/` itself to open the app, simply copy `app.html` to `index.html`.
 
 ---
 
-## 第三方依赖
+## Third-Party Dependencies
 
-所有第三方库均已内置于 `vendor/` 目录，仅用于本地离线运行，版权归各自作者所有并遵循其各自的开源许可证：
+All third-party libraries are bundled locally in `vendor/` solely for offline local use, and remain copyrighted by their respective authors under their respective open-source licenses:
 
-- [Tailwind CSS](https://tailwindcss.com/) — 原子化 CSS 框架
-- [Lucide](https://lucide.dev/) — 开源图标库
-- [marked](https://marked.js.org/) — Markdown 编译器
-- [Mermaid](https://mermaid.js.org/) — 图表绘制引擎
-- [Highlight.js](https://highlightjs.org/) — 代码语法高亮
-- [KaTeX](https://katex.org/) — 快速 LaTeX 数学公式渲染
-- 字体：Inter、Lora、Atkinson Hyperlegible、JetBrains Mono（Google Fonts，SIL Open Font License）及 KaTeX Fonts
+- [Tailwind CSS](https://tailwindcss.com/) — Utility-first CSS framework
+- [Lucide](https://lucide.dev/) — Open-source icon library
+- [marked](https://marked.js.org/) — Markdown parser and compiler
+- [Mermaid](https://mermaid.js.org/) — Diagramming and charting tool
+- [Highlight.js](https://highlightjs.org/) — Syntax highlighting
+- [KaTeX](https://katex.org/) — Fast LaTeX math rendering
+- Fonts: Inter, Lora, Atkinson Hyperlegible, JetBrains Mono (Google Fonts, SIL Open Font License) and KaTeX Fonts
