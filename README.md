@@ -1,3 +1,5 @@
+**简体中文（当前）** | [English](README.en.md)
+
 # EyeCare Markdown Previewer
 
 一个专为**长时间阅读 AI 生成的 Markdown 长文**设计的**护眼桌面阅读器**。单文件 HTML + 本地 `vendor/` 依赖，**100% 离线运行、零构建、零联网请求**，双击即可在现代浏览器中使用。
@@ -228,7 +230,8 @@ LocalEyeCareMarkdownPreviewer/
 │   ├── google-fonts.css              # 本地化 Google Fonts 样式声明
 │   └── fonts/                        # 本地字体文件（woff2 / woff / ttf）
 ├── .gitignore                        # 忽略 *.bak 备份与系统垃圾文件
-└── README.md                         # 项目说明文档（本文件）
+├── README.md                         # 简体中文说明文档（仓库首页默认展示，本文件）
+└── README.en.md                      # English README（点击顶部链接一键切换）
 ```
 
 ---
@@ -313,7 +316,7 @@ __ecDebug()
    不会。提醒按固定时段槽位（`slotKey`）去重，每个排程时段最多生成 1 条待办，错过的时段不会堆积出几十条重复提醒；你可以随时在 Reading Setup 中取消勾选 `Water Break` / `Eye Rest` 关闭对应提醒。
 
 5. **GitHub 上的文件名为什么不是 `index.html`？**
-   主入口文件名固定为简洁的 `app.html`，克隆或下载后双击即可运行。如果希望直接作为 GitHub Pages 站点首页访问，也可以在仓库设置中将入口配置为 `app.html`（或自行复制一份 `index.html`）。
+   主入口文件名固定为简洁的 `app.html`，克隆或下载后双击即可运行。如果开启了 GitHub Pages，开启后直接访问 `https://<你的用户名>.github.io/LocalEyeCareMarkdownPreviewer/app.html` 即可在线使用（因为所有依赖都在同仓库的 `vendor/` 下）；若希望根路径 `/` 直接打开，自行复制一份 `index.html` 即可。
 
 ---
 
