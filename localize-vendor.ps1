@@ -30,7 +30,7 @@
   .\localize-vendor.ps1 -DryRun
 
 .EXAMPLE
-  .\localize-vendor.ps1 -Path ".\eye_care_markdown_previewer (1).html"
+  .\localize-vendor.ps1 -Path ".\app.html"
 
 .NOTES
   To add a new dependency, add one entry to the $Mappings table below and
