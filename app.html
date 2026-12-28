@@ -210,17 +210,50 @@
             align-items: flex-end;
             gap: 22px;
             pointer-events: none;
+            transition: left 0.25s ease, top 0.25s ease, right 0.25s ease;
         }
+        #reminder-stack.is-dragging { transition: none; }
+        #reminder-stack.is-dragging .reminder-card:hover,
+        #reminder-stack.is-dragging .wellness-dock-btn:hover { transform: none; }
+
+        /* Floating appearance (away from right viewport edge) so detached cards look complete */
+        #reminder-stack.is-floating .water-card .rc-main { border-right: 1.5px solid rgba(56, 152, 236, 0.65); border-radius: 14px; }
+        #reminder-stack.is-floating .eye-card .rc-main { border-right: 1.5px solid rgba(34, 166, 118, 0.68); border-radius: 14px; }
+        #reminder-stack.is-floating .water-card .rc-sheet { border-right: 1.5px solid rgba(56, 152, 236, 0.45); border-radius: 14px; }
+        #reminder-stack.is-floating .eye-card .rc-sheet { border-right: 1.5px solid rgba(34, 166, 118, 0.48); border-radius: 14px; }
+        #reminder-stack.is-floating .wellness-dock-btn { border-right: 1.5px solid var(--theme-border); border-radius: 12px; }
+
+        .rc-grip {
+            position: absolute;
+            left: 3px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 22px;
+            pointer-events: none;
+            opacity: 0.32;
+            background-image: radial-gradient(currentColor 0.85px, transparent 1px);
+            background-size: 3px 4px;
+            background-repeat: repeat;
+            background-position: center;
+        }
+        .water-card .rc-grip { color: #3288d4; }
+        .eye-card .rc-grip { color: #1f9d6c; }
+        .rc-grip-inline { position: static; transform: none; height: 16px; width: 5px; flex-shrink: 0; margin-right: 1px; color: #38a1f3; }
+        .reminder-card:hover .rc-grip, .wellness-dock-btn:hover .rc-grip { opacity: 0.75; }
 
         .reminder-card {
             position: relative;
             display: flex;
             flex-direction: column;
             pointer-events: auto;
-            cursor: pointer;
+            cursor: grab;
             user-select: none;
+            touch-action: none;
             transition: transform 0.2s ease;
         }
+        #reminder-stack.is-dragging, #reminder-stack.is-dragging .reminder-card,
+        #reminder-stack.is-dragging .wellness-dock-btn { cursor: grabbing; }
         .reminder-card.hidden { display: none; }
         .reminder-card:hover { transform: translateX(-3px); }
 
@@ -410,7 +443,8 @@
             color: var(--theme-text);
             font-size: 10px;
             font-weight: 700;
-            cursor: pointer;
+            cursor: grab;
+            touch-action: none;
             pointer-events: auto;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
@@ -422,7 +456,7 @@
         .wellness-panel {
             position: fixed;
             top: 56px;
-            right: 78px;
+            right: var(--wellness-panel-right, 78px);
             width: 356px;
             max-width: calc(100vw - 90px);
             max-height: calc(100vh - 72px);
@@ -531,6 +565,30 @@
         }
         .wl-input:focus { border-color: #38a1f3; }
         .wl-settings-tip { margin-top: 8px; font-size: 10px; line-height: 1.5; opacity: 0.65; }
+
+        /* All-time totals & scientific verdict */
+        .wl-total-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+        .wl-total-card { border-radius: 10px; padding: 8px 9px; border: 1px solid var(--theme-border); background: var(--theme-panel); min-width: 0; }
+        .wl-total-card.wl-total-water { border-color: rgba(56, 161, 243, 0.32); }
+        .wl-total-card.wl-total-eye { border-color: rgba(34, 166, 118, 0.32); }
+        .wl-total-title { font-size: 10.5px; font-weight: 600; opacity: 0.78; }
+        .wl-total-value { font-size: 15px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; }
+        .wl-total-sub { font-size: 10px; opacity: 0.74; margin-top: 4px; line-height: 1.4; }
+        .wl-verdict-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+        .wl-verdict { border-radius: 9px; padding: 6px 8px; border: 1px solid var(--theme-border); background: var(--theme-panel); }
+        .wl-verdict-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 700; }
+        .wl-verdict-note { font-size: 10.5px; line-height: 1.5; opacity: 0.84; margin-top: 4px; }
+        .wl-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 9999px; white-space: nowrap; border: 1px solid transparent; }
+        .wl-badge.is-none { background: rgba(128, 128, 128, 0.14); color: var(--theme-text); }
+        .wl-badge.is-great { background: rgba(34, 166, 118, 0.16); color: #15803d; border-color: rgba(34, 166, 118, 0.3); }
+        .wl-badge.is-good { background: rgba(56, 161, 243, 0.15); color: #1d6fb8; border-color: rgba(56, 161, 243, 0.3); }
+        .wl-badge.is-warn { background: rgba(245, 158, 11, 0.16); color: #b45309; border-color: rgba(245, 158, 11, 0.3); }
+        .wl-badge.is-bad { background: rgba(239, 68, 68, 0.14); color: #dc2626; border-color: rgba(239, 68, 68, 0.3); }
+        body.theme-soft-dark .wl-badge.is-great, body.theme-midnight .wl-badge.is-great { color: #4fd39b; }
+        body.theme-soft-dark .wl-badge.is-good, body.theme-midnight .wl-badge.is-good { color: #6cc0ff; }
+        body.theme-soft-dark .wl-badge.is-warn, body.theme-midnight .wl-badge.is-warn { color: #fbbf24; }
+        body.theme-soft-dark .wl-badge.is-bad, body.theme-midnight .wl-badge.is-bad { color: #f87171; }
+        .wl-science-ref { margin-top: 7px; font-size: 10px; line-height: 1.55; opacity: 0.68; }
 
         /* Typography selections */
         .font-sans-custom { font-family: 'Inter', system-ui, sans-serif; }
@@ -2148,7 +2206,8 @@
             <span class="rc-sheet rc-sheet-1"></span>
             <span class="rc-sheet rc-sheet-2"></span>
             <div class="rc-main">
-                <button type="button" id="water-clear-all" class="rc-clear-btn" title="Complete & clear all pending water reminders">×</button>
+                <span class="rc-grip" aria-hidden="true"></span>
+                <button type="button" id="water-clear-all" class="rc-clear-btn" title="Clear all pending water reminders (× 清空待办，不计统计)">×</button>
                 <div class="rc-icon-wrap">
                     <span class="rc-ripple"></span>
                     <svg class="rc-icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2166,7 +2225,8 @@
             <span class="rc-sheet rc-sheet-1"></span>
             <span class="rc-sheet rc-sheet-2"></span>
             <div class="rc-main">
-                <button type="button" id="eye-clear-all" class="rc-clear-btn" title="Complete & clear all pending eye rest reminders">×</button>
+                <span class="rc-grip" aria-hidden="true"></span>
+                <button type="button" id="eye-clear-all" class="rc-clear-btn" title="Clear all pending eye rest reminders (× 清空待办，不计统计)">×</button>
                 <div class="rc-icon-wrap">
                     <span class="rc-ripple"></span>
                     <svg class="rc-icon-svg rc-eye-icon" viewBox="0 0 24 24" fill="none" stroke="#22a676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
@@ -2179,7 +2239,8 @@
             </div>
         </div>
 
-        <button type="button" id="wellness-dock-btn" class="wellness-dock-btn" title="今日喝水与护眼统计 — 点击查看详情、近7天参考与打卡设置">
+        <button type="button" id="wellness-dock-btn" class="wellness-dock-btn" title="点击打开统计（今日 / 累计总量与科学评判）· 按住可拖动位置">
+            <span class="rc-grip rc-grip-inline" aria-hidden="true"></span>
             <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-sky-500"></i>
             <span id="wellness-dock-text">0ml · 0s</span>
         </button>
@@ -2231,6 +2292,43 @@
                 </div>
             </div>
 
+            <!-- All-Time Totals & Scientific Evaluation -->
+            <div class="wl-section">
+                <div class="wl-sec-top">
+                    <span class="wl-sec-name">累计总量与科学评判</span>
+                    <span id="wellness-total-days-label" class="wl-hint">暂无记录</span>
+                </div>
+                <div class="wl-total-grid">
+                    <div id="wellness-total-water-card" class="wl-total-card wl-total-water">
+                        <div class="wl-total-title">累计喝水总量</div>
+                        <div id="wellness-total-water" class="wl-total-value wl-val-water">0 ml</div>
+                        <div id="wellness-total-water-sub" class="wl-total-sub">0 次打卡 · 日均 0 ml</div>
+                    </div>
+                    <div id="wellness-total-eye-card" class="wl-total-card wl-total-eye">
+                        <div class="wl-total-title">累计护眼休息</div>
+                        <div id="wellness-total-eye" class="wl-total-value wl-val-eye">0 秒</div>
+                        <div id="wellness-total-eye-sub" class="wl-total-sub">0 次打卡 · 日均 0 秒</div>
+                    </div>
+                </div>
+                <div class="wl-verdict-list">
+                    <div class="wl-verdict">
+                        <div class="wl-verdict-head">
+                            <span>饮水科学评判</span>
+                            <span id="wellness-verdict-water-badge" class="wl-badge is-none">暂无数据</span>
+                        </div>
+                        <div id="wellness-verdict-water-note" class="wl-verdict-note"></div>
+                    </div>
+                    <div class="wl-verdict">
+                        <div class="wl-verdict-head">
+                            <span>护眼科学评判</span>
+                            <span id="wellness-verdict-eye-badge" class="wl-badge is-none">暂无数据</span>
+                        </div>
+                        <div id="wellness-verdict-eye-note" class="wl-verdict-note"></div>
+                    </div>
+                </div>
+                <div class="wl-science-ref">参考标准：《中国居民膳食指南（2022）》成人每日饮水 1500–1700 ml（少量多次）；20-20-20 法则每 20 分钟远眺 6 米外 20 秒。日均按有打卡记录的天数计算，无打卡日不计入。</div>
+            </div>
+
             <!-- Last 7 Days Reference -->
             <div class="wl-section">
                 <div class="wl-sec-top">
@@ -2243,7 +2341,7 @@
                     <span style="color:#1f9d6c;">护眼休息</span>
                 </div>
                 <div id="wellness-history-list" class="wl-hist-list"></div>
-                <div class="wl-footnote">每天 0 点自动清零重新累计 · 历史保留最近 30 天 · Eye Spa 时长自动计入</div>
+                <div class="wl-footnote">每天 0 点清零「今日统计」重新累计 · 明细保留近 30 天、累计总量长期保留 · Eye Spa 自动计入</div>
             </div>
 
             <!-- Today's Entries -->
@@ -2274,6 +2372,10 @@
                 </div>
                 <div class="wl-settings-tip">规则说明：定时提醒照常累积待办次数，点右侧出现的提醒卡片完成 1 次待办并同时记入统计（点完待办清零卡片照常消失；× 仅清除待办不计统计）。上方「+ 喝一杯 / + 护眼打卡」为纯手动记账，不会减少待办提醒。</div>
             </details>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;">
+                <span style="font-size:10px;opacity:0.72;line-height:1.4;">右侧悬浮卡片按住可拖动 · 打开 Notes 自动让到左侧</span>
+                <button type="button" id="btn-reset-reminder-pos" class="wl-btn wl-btn-sub" style="padding:4px 9px;font-size:10.5px;flex-shrink:0;" title="将右侧悬浮提醒卡片恢复到默认位置">重置卡片位置</button>
+            </div>
         </div>
     </div>
 
@@ -2583,7 +2685,7 @@
             </button>
 
             <!-- Daily Wellness Stats Summary Button -->
-            <button id="btn-wellness-stats" class="flex items-center gap-1 bg-theme-main px-2.5 py-1.5 rounded-lg border border-theme hover:border-sky-500 font-medium transition" title="今日喝水与护眼统计 — 点击查看打卡明细、近7天参考与默认值设置">
+            <button id="btn-wellness-stats" class="flex items-center gap-1 bg-theme-main px-2.5 py-1.5 rounded-lg border border-theme hover:border-sky-500 font-medium transition" title="喝水与护眼统计 — 点击查看今日打卡、累计总量与科学评判、默认值设置">
                 <i data-lucide="glass-water" class="w-3.5 h-3.5" style="color:#3288d4;"></i>
                 <span id="header-wellness-water" class="font-mono text-[11px]">0ml</span>
                 <span class="opacity-35">·</span>
@@ -3449,6 +3551,7 @@ for (CompanyGroup companyGroup : companyGroups) {
             eyeEnabled: true,
             eyePending: [],
             wellness: null,
+            reminderStackPos: null,
             bionicEnabled: false,
             pageLandmarksEnabled: true,
             pageBreakLevel: 'auto',
@@ -5853,12 +5956,12 @@ for (CompanyGroup companyGroup : companyGroups) {
             let tip;
             if (isWater) {
                 tip = count === 1
-                    ? `💧 Water break (${times[0] || 'now'}): drink 150–200 ml (~1 cup) slowly — small frequent sips. Click to mark done.`
-                    : `💧 ${count} water servings pending (${times.join(', ')}). Click icon to log 150–200 ml; × completes all water reminders.`;
+                    ? `💧 Water break (${times[0] || 'now'}): drink 150–200 ml (~1 cup) slowly. 点卡片打卡 1 次 · × 清空待办(不计统计) · 按住可拖动位置。`
+                    : `💧 ${count} water servings pending (${times.join(', ')}). 点卡片打卡 1 次 · × 清空全部待办(不计统计) · 按住可拖动位置。`;
             } else {
                 tip = count === 1
-                    ? `👁 Eye rest 20-20-20 (${times[0] || 'now'}): look ~6 m (20 ft) away for 20 s & blink fully. Click to mark done.`
-                    : `👁 ${count} eye rests pending (${times.join(', ')}). Look ~6 m away for 20 s & blink; click icon to log one, × completes all.`;
+                    ? `👁 Eye rest 20-20-20 (${times[0] || 'now'}): look ~6 m (20 ft) away for 20 s & blink fully. 点卡片打卡 1 次 · × 清空待办(不计统计) · 按住可拖动位置。`
+                    : `👁 ${count} eye rests pending (${times.join(', ')}). 点卡片打卡 1 次 · × 清空全部待办(不计统计) · 按住可拖动位置。`;
             }
             card.title = tip;
             card.setAttribute('aria-label', tip);
@@ -5874,6 +5977,144 @@ for (CompanyGroup companyGroup : companyGroups) {
         function renderAllReminderDocks(animateIn = false) {
             renderReminderTrack('water', animateIn);
             renderReminderTrack('eye', animateIn);
+            layoutReminderStack();
+        }
+
+        function getReminderStackBounds(stackW, stackH) {
+            const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+            const vh = window.innerHeight || document.documentElement.clientHeight || 768;
+            const header = document.getElementById('app-header');
+            const inImmersion = document.body.classList.contains('immersion-mode');
+            const headerBottom = (!inImmersion && header) ? header.getBoundingClientRect().bottom : 0;
+            const notes = document.getElementById('notes-panel');
+            const notesOpen = !!(notes && !notes.classList.contains('hidden'));
+            const notesRect = notesOpen ? notes.getBoundingClientRect() : null;
+            const rightLimit = notesOpen && notesRect ? Math.max(0, notesRect.left - 12) : vw;
+            const minLeft = 8;
+            const maxLeft = Math.max(minLeft, rightLimit - stackW);
+            const minTop = Math.max(8, Math.round(headerBottom) + 8);
+            const maxTop = Math.max(minTop, vh - stackH - 12);
+            return { vw, vh, rightLimit, minLeft, maxLeft, minTop, maxTop, notesOpen, notesRect };
+        }
+
+        function layoutReminderStack() {
+            const stack = document.getElementById('reminder-stack');
+            if (!stack) return;
+            const rect = stack.getBoundingClientRect();
+            const stackW = rect.width || 96;
+            const stackH = rect.height || 160;
+            const b = getReminderStackBounds(stackW, stackH);
+
+            const rootStyle = document.documentElement.style;
+            if (b.notesOpen && b.notesRect) {
+                const desired = b.vw - b.notesRect.left + 8;
+                const maxRight = Math.max(8, b.vw - 364);
+                rootStyle.setProperty('--wellness-panel-right', Math.round(Math.min(desired, maxRight)) + 'px');
+            } else {
+                rootStyle.removeProperty('--wellness-panel-right');
+            }
+
+            const pos = state.reminderStackPos;
+            const hasCustom = !!(pos && Number.isFinite(pos.x) && Number.isFinite(pos.y));
+            if (!hasCustom && !b.notesOpen) {
+                stack.style.left = '';
+                stack.style.top = '';
+                stack.style.right = '';
+                stack.style.transform = '';
+                stack.classList.remove('is-floating');
+                return;
+            }
+
+            const rawLeft = hasCustom ? pos.x : b.rightLimit - stackW;
+            const rawTop = hasCustom ? pos.y : Math.round(b.vh * 0.33 - stackH / 2);
+            const left = Math.round(Math.min(b.maxLeft, Math.max(b.minLeft, rawLeft)));
+            const top = Math.round(Math.min(b.maxTop, Math.max(b.minTop, rawTop)));
+            const ls = left + 'px', ts = top + 'px';
+            if (stack.style.left !== ls) stack.style.left = ls;
+            if (stack.style.top !== ts) stack.style.top = ts;
+            if (stack.style.right !== 'auto') stack.style.right = 'auto';
+            if (stack.style.transform !== 'none') stack.style.transform = 'none';
+            stack.classList.toggle('is-floating', (b.vw - (left + stackW)) > 2);
+        }
+
+        let reminderDragState = null;
+        let suppressReminderClick = false;
+
+        function initReminderStackDrag() {
+            const stack = document.getElementById('reminder-stack');
+            if (!stack || stack.__dragBound) return;
+            stack.__dragBound = true;
+
+            stack.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0) return;
+                if (e.target.closest && e.target.closest('.rc-clear-btn')) return;
+                suppressReminderClick = false;
+                const rect = stack.getBoundingClientRect();
+                reminderDragState = {
+                    pointerId: e.pointerId,
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    baseLeft: rect.left,
+                    baseTop: rect.top,
+                    lastLeft: rect.left,
+                    lastTop: rect.top,
+                    dragging: false
+                };
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                const st = reminderDragState;
+                if (!st || e.pointerId !== st.pointerId) return;
+                const dx = e.clientX - st.startX;
+                const dy = e.clientY - st.startY;
+                if (!st.dragging) {
+                    if (Math.hypot(dx, dy) < 6) return;
+                    st.dragging = true;
+                    stack.classList.add('is-dragging', 'is-floating');
+                    try { stack.setPointerCapture(e.pointerId); } catch (_) {}
+                }
+                if (e.cancelable) e.preventDefault();
+                const rect = stack.getBoundingClientRect();
+                const b = getReminderStackBounds(rect.width || 96, rect.height || 160);
+                const left = Math.round(Math.min(b.maxLeft, Math.max(b.minLeft, st.baseLeft + dx)));
+                const top = Math.round(Math.min(b.maxTop, Math.max(b.minTop, st.baseTop + dy)));
+                stack.style.left = left + 'px';
+                stack.style.top = top + 'px';
+                stack.style.right = 'auto';
+                stack.style.transform = 'none';
+                st.lastLeft = left;
+                st.lastTop = top;
+            });
+
+            const endDrag = (e) => {
+                const st = reminderDragState;
+                if (!st || (e && e.pointerId !== undefined && e.pointerId !== st.pointerId)) return;
+                reminderDragState = null;
+                stack.classList.remove('is-dragging');
+                try {
+                    if (e && e.pointerId !== undefined && stack.hasPointerCapture(e.pointerId)) stack.releasePointerCapture(e.pointerId);
+                } catch (_) {}
+                if (st.dragging) {
+                    suppressReminderClick = true;
+                    const curW = stack.getBoundingClientRect().width || 90;
+                    const dockedRight = Math.round(st.lastLeft + curW) >= window.innerWidth - 2;
+                    state.reminderStackPos = dockedRight ? null : { x: st.lastLeft, y: st.lastTop };
+                    saveState();
+                    layoutReminderStack();
+                    setTimeout(() => { suppressReminderClick = false; }, 120);
+                }
+            };
+            window.addEventListener('pointerup', endDrag);
+            window.addEventListener('pointercancel', endDrag);
+
+            window.addEventListener('click', (e) => {
+                if (!suppressReminderClick || e.detail === 0) return;
+                e.preventDefault();
+                e.stopPropagation();
+                suppressReminderClick = false;
+            }, true);
+
+            window.addEventListener('resize', layoutReminderStack);
         }
 
         function addReminderPending(type, label, slotKey, ts) {
@@ -6013,6 +6254,108 @@ for (CompanyGroup companyGroup : companyGroups) {
             return out;
         }
 
+        function computeWellnessTotals(w, t) {
+            const a = (w && w.archived) || {};
+            const waterMl = (Number(a.waterMl) || 0) + t.waterMl;
+            const eyeSec = (Number(a.eyeSec) || 0) + t.eyeSec;
+            const waterCount = (Number(a.waterCups) || 0) + t.waterCups;
+            const eyeCount = (Number(a.eyeCount) || 0) + t.eyeCount;
+            const waterDays = (Number(a.waterDays) || 0) + (t.waterMl > 0 ? 1 : 0);
+            const eyeDays = (Number(a.eyeDays) || 0) + (t.eyeSec > 0 ? 1 : 0);
+            return {
+                waterMl,
+                eyeSec,
+                waterCount,
+                eyeCount,
+                waterDays,
+                eyeDays,
+                avgWaterMl: waterDays > 0 ? Math.round(waterMl / waterDays) : 0,
+                avgEyeSec: eyeDays > 0 ? Math.round(eyeSec / eyeDays) : 0
+            };
+        }
+
+        function formatTotalWaterMl(ml) {
+            if (ml >= 1000) return `${Number((ml / 1000).toFixed(2))} L`;
+            return `${ml} ml`;
+        }
+
+        function judgeWaterIntake(totals, w) {
+            if (totals.waterDays <= 0) {
+                return {
+                    level: 'none',
+                    label: '暂无数据',
+                    note: '还没有喝水打卡记录。参考每日 1500–1700 ml 基础饮水量，少量多次、主动补水。'
+                };
+            }
+            const avg = totals.avgWaterMl;
+            if (avg >= 1500 && avg >= w.waterGoalMl) {
+                return {
+                    level: 'great',
+                    label: '充足 · 已达标',
+                    note: `日均 ${avg} ml，达到你的目标 ${w.waterGoalMl} ml，且不低于膳食指南 1500 ml 基础推荐量，继续保持少量多次。`
+                };
+            }
+            if (avg >= 1500) {
+                return {
+                    level: 'good',
+                    label: '达标 · 基础合格',
+                    note: `日均 ${avg} ml，已达到膳食指南 1500 ml 基础推荐线，距你的目标 ${w.waterGoalMl} ml 还差约 ${w.waterGoalMl - avg} ml。`
+                };
+            }
+            if (avg >= 1000) {
+                return {
+                    level: 'warn',
+                    label: '偏少 · 饮水不足',
+                    note: `日均 ${avg} ml，低于膳食指南 1500 ml 基础推荐量约 ${1500 - avg} ml，建议定时起身接水、增加白天饮水频次。`
+                };
+            }
+            return {
+                level: 'bad',
+                label: '不足 · 明显偏少',
+                note: `日均仅 ${avg} ml，明显低于每日 1500 ml 基础饮水需求，长期易缺水与疲劳，请立即加强补水。`
+            };
+        }
+
+        function judgeEyeRest(totals, w) {
+            if (totals.eyeDays <= 0) {
+                return {
+                    level: 'none',
+                    label: '暂无数据',
+                    note: '还没有护眼休息记录。遵循 20-20-20 法则：每用眼 20 分钟，远眺约 6 米（20 英尺）外至少 20 秒。'
+                };
+            }
+            const avg = totals.avgEyeSec;
+            const goal = w.eyeRestGoalSec;
+            const goodFloor = Math.round(goal * 0.5);
+            const warnFloor = Math.round(goal * 0.2);
+            if (avg >= goal) {
+                return {
+                    level: 'great',
+                    label: '达标 · 护眼充分',
+                    note: `日均护眼 ${formatDurationCn(avg)}，达到参考目标 ${formatDurationCn(goal)}，符合 20-20-20 远眺休息节奏。`
+                };
+            }
+            if (avg >= goodFloor) {
+                return {
+                    level: 'good',
+                    label: '中等 · 基本合格',
+                    note: `日均护眼 ${formatDurationCn(avg)}，已有规律休息意识，距参考目标 ${formatDurationCn(goal)} 还差约 ${formatDurationCn(goal - avg)}。`
+                };
+            }
+            if (avg >= warnFloor) {
+                return {
+                    level: 'warn',
+                    label: '偏少 · 休息不足',
+                    note: `日均护眼仅 ${formatDurationCn(avg)}，不足参考目标的一半，连续近距离用眼易视疲劳，建议开启定时护眼提醒。`
+                };
+            }
+            return {
+                level: 'bad',
+                label: '不足 · 用眼过载',
+                note: `日均护眼仅 ${formatDurationCn(avg)}，远低于 20-20-20 推荐节奏，建议立即开启护眼提醒并增加远眺与眨眼。`
+            };
+        }
+
         function clampWellnessSetting(key, min, max) {
             const v = Number(state.wellness[key]);
             state.wellness[key] = Number.isFinite(v) && v >= min && v <= max ? Math.round(v) : WELLNESS_DEFAULTS[key];
@@ -6030,10 +6373,33 @@ for (CompanyGroup companyGroup : companyGroups) {
             clampWellnessSetting('eyeRestSec', 5, 600);
             clampWellnessSetting('eyeRestGoalSec', 20, 3600);
 
+            if (!w.archived || typeof w.archived !== 'object' || Array.isArray(w.archived)) {
+                w.archived = { waterMl: 0, waterCups: 0, eyeSec: 0, eyeCount: 0, waterDays: 0, eyeDays: 0 };
+                Object.keys(w.history).forEach(k => {
+                    const d = w.history[k];
+                    if (!d) return;
+                    w.archived.waterMl += Number(d.waterMl) || 0;
+                    w.archived.waterCups += Number(d.waterCups) || 0;
+                    w.archived.eyeSec += Number(d.eyeSec) || 0;
+                    w.archived.eyeCount += Number(d.eyeCount) || 0;
+                    if ((Number(d.waterMl) || 0) > 0) w.archived.waterDays += 1;
+                    if ((Number(d.eyeSec) || 0) > 0) w.archived.eyeDays += 1;
+                });
+            }
+
             const today = localDayKey();
             if (w.date !== today) {
                 if (isValidDayKey(w.date) && w.entries.length) {
-                    w.history[w.date] = summarizeWellnessEntries(w.entries);
+                    if (!Object.prototype.hasOwnProperty.call(w.history, w.date)) {
+                        const summary = summarizeWellnessEntries(w.entries);
+                        w.archived.waterMl += summary.waterMl;
+                        w.archived.waterCups += summary.waterCups;
+                        w.archived.eyeSec += summary.eyeSec;
+                        w.archived.eyeCount += summary.eyeCount;
+                        if (summary.waterMl > 0) w.archived.waterDays += 1;
+                        if (summary.eyeSec > 0) w.archived.eyeDays += 1;
+                        w.history[w.date] = summary;
+                    }
                 }
                 const keys = Object.keys(w.history).filter(isValidDayKey).sort().reverse();
                 for (const k of keys.slice(30)) delete w.history[k];
@@ -6221,6 +6587,7 @@ for (CompanyGroup companyGroup : companyGroups) {
                 });
                 lastWellnessHistSig = '';
                 lastWellnessListSig = '';
+                layoutReminderStack();
                 renderWellnessUI();
             }
         }
@@ -6239,6 +6606,7 @@ for (CompanyGroup companyGroup : companyGroups) {
             setText('header-wellness-eye', eyeCompact);
             setText('wellness-dock-text', `${t.waterMl}ml · ${eyeCompact}`);
             setText('reading-menu-wellness-val', `${t.waterMl} ml · ${eyeCompact}`);
+            layoutReminderStack();
 
             const panel = document.getElementById('wellness-panel');
             if (!panel || panel.classList.contains('hidden')) return;
@@ -6268,6 +6636,30 @@ for (CompanyGroup companyGroup : companyGroups) {
                 ? '已达今日护眼参考目标'
                 : `参考目标还差 ${formatDurationCn(w.eyeRestGoalSec - t.eyeSec)}`);
             setText('btn-wellness-add-eye', `+ 护眼打卡 (${w.eyeRestSec}s)`);
+
+            // All-time totals & scientific evaluation
+            const totals = computeWellnessTotals(w, t);
+            const wj = judgeWaterIntake(totals, w);
+            const ej = judgeEyeRest(totals, w);
+            const activeDays = Math.max(totals.waterDays, totals.eyeDays);
+            setText('wellness-total-days-label', activeDays > 0 ? `累计 ${activeDays} 个打卡日` : '暂无记录');
+            setText('wellness-total-water', formatTotalWaterMl(totals.waterMl));
+            setText('wellness-total-water-sub', `${totals.waterCount} 次 · 日均 ${totals.avgWaterMl} ml`);
+            const totalWaterCard = document.getElementById('wellness-total-water-card');
+            if (totalWaterCard) totalWaterCard.title = `精确累计：${totals.waterMl} ml（含今日 ${t.waterMl} ml）`;
+            setText('wellness-total-eye', totals.eyeSec >= 36000 ? formatCompactDuration(totals.eyeSec) : formatDurationCn(totals.eyeSec));
+            setText('wellness-total-eye-sub', `${totals.eyeCount} 次 · 日均 ${formatDurationCn(totals.avgEyeSec)}`);
+            const totalEyeCard = document.getElementById('wellness-total-eye-card');
+            if (totalEyeCard) totalEyeCard.title = `精确累计：${totals.eyeSec} 秒（含今日 ${t.eyeSec} 秒）`;
+
+            setText('wellness-verdict-water-badge', wj.label);
+            const wBadge = document.getElementById('wellness-verdict-water-badge');
+            if (wBadge) wBadge.className = 'wl-badge is-' + wj.level;
+            setText('wellness-verdict-water-note', wj.note);
+            setText('wellness-verdict-eye-badge', ej.label);
+            const eBadge = document.getElementById('wellness-verdict-eye-badge');
+            if (eBadge) eBadge.className = 'wl-badge is-' + ej.level;
+            setText('wellness-verdict-eye-note', ej.note);
 
             // Settings inputs (avoid clobbering focused input while typing)
             const syncInput = (id, val) => {
@@ -6407,6 +6799,14 @@ for (CompanyGroup companyGroup : companyGroups) {
             bindSetting('wellness-setting-eye-sec', 'eyeRestSec', 5, 600);
             bindSetting('wellness-setting-eye-goal', 'eyeRestGoalSec', 20, 3600);
 
+            document.getElementById('btn-reset-reminder-pos')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                state.reminderStackPos = null;
+                saveState();
+                layoutReminderStack();
+                notify('悬浮卡片已恢复默认位置');
+            });
+
             renderWellnessUI();
         }
 
@@ -6414,6 +6814,7 @@ for (CompanyGroup companyGroup : companyGroups) {
             bindReminderCardEvents('water', 'water-dock', 'water-clear-all');
             bindReminderCardEvents('eye', 'eye-dock', 'eye-clear-all');
             initWellnessTracker();
+            initReminderStackDrag();
 
             document.getElementById('toggle-water')?.addEventListener('change', (e) => {
                 state.waterEnabled = e.target.checked;
@@ -6468,6 +6869,7 @@ for (CompanyGroup companyGroup : companyGroups) {
                 floatingBar.classList.toggle('hidden', !isImmersion);
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
+            layoutReminderStack();
         }
 
         // Apply UI State to Controls and DOM
@@ -6881,6 +7283,7 @@ for (CompanyGroup companyGroup : companyGroups) {
             const open = typeof force === 'boolean' ? force : !state.notesOpen;
             state.notesOpen = open;
             notesPanel.classList.toggle('hidden', !open);
+            layoutReminderStack();
             saveState();
             if (open) renderNotesList();
         }

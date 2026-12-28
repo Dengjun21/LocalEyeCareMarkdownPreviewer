@@ -59,24 +59,39 @@ Reading long AI-generated Markdown (technical proposals, paper summaries, code w
   - `Virtual Page Landmarks` (adds spatial page dividers at `#` / `##` / `###` headings to help your brain map where topics sit).
 - **Smooth zoom**: `Ctrl + Scroll` zooms centered on the mouse position (60%–220%), or use the header `+` / `-` / `Reset` buttons.
 
-### 3. Hydration & Eye Rest: Decoupled "Pending Reminders" and "Daily Stats"
+### 3. Hydration & Eye Rest: Pending Reminders, Daily Stats and Lifetime Totals
 
-Keeps the original clock-based reminder backlog intact while adding daily water-intake and eye-rest statistics — the two tracks never interfere with each other:
+Keeps the original clock-based reminder backlog intact while adding daily and all-time water-intake and eye-rest statistics — the tracks never interfere with each other:
 
 - **Science-based reminder schedule** (local clock, deduplicated per time slot):
   - Water (small frequent sips): every day at `10:00`, `11:00`, `14:00`, `15:00`, `16:00`, `17:00` (within 9–18 work hours, skipping the 12–13 lunch break and 18:00 end-of-day), 150–200 ml per serving;
   - Eye rest (20-20-20 rule): every 20 minutes during `09:20–11:40` and `13:20–17:40` (skipping the exact 09:00 and 13:00 boundaries), reminding you to look ~6 m (20 ft) away and blink fully for 20 seconds.
-- **Floating reminder cards (right side)**:
+- **Draggable reminder cards that never block your Notes**:
   - Missed/uncompleted reminders stack and accumulate with a badge showing the pending count; **they are never auto-cleared across days**;
   - **Click the card**: completes the 1 oldest pending reminder and logs one default serving into today's stats;
-  - **Click `×` on the card**: clears all pending reminders of that type at once **without adding extra entries to your stats**.
-- **Daily wellness panel** (open via the `0ml · 0s` header button or the right-side wellness dock):
-  - Progress bars for today's water intake / goal and eye-rest seconds / goal, with smart hints like how many ml (and roughly how many cups) remain;
+  - **Click `×` on the card**: clears all pending reminders of that type at once **without adding extra entries to your stats**;
+  - **Auto-dodge around Notes**: when the `Notes` panel opens on the right, the entire floating stack (water card, eye card, and `0ml · 0s` wellness pill) automatically moves to sit just left of the panel — never covering the note textareas or the preview scrollbar; the wellness stats popup also opens left of Notes. When Notes is closed and no custom position is saved, cards dock flush against the right screen edge;
+  - **Press-hold left button to drag**: drag the reminder cards or the `0ml · 0s` wellness pill anywhere you prefer (a 6 px movement threshold means slight hand jitter on a normal click still counts as a click, and never triggers a drag check-in). Detached cards get full rounded borders and subtle grip dots;
+  - **Bounded and persistent**: custom positions are saved in `localStorage` and restored after reload; while Notes is open, positions are clamped so the stack cannot be dropped over the Notes panel; dragging back to the right screen edge re-docks flush, and the `重置卡片位置` button in the wellness panel restores the default position.
+- **Wellness stats panel** (open via the `0ml · 0s` header button or the right-side wellness pill):
+  - **Today progress**: bars for today's water intake / goal and eye-rest seconds / goal, with hints like how many ml (and roughly how many cups) remain;
   - **Manual check-ins**: `+ 喝一杯` (default 200 ml) and `+ 护眼打卡` (default 20s) only log to stats and **never reduce pending reminders**; `-1 杯` / `-1 次` undo the latest entry;
+  - **All-time totals & scientific evaluation (`累计总量与科学评判`)**:
+    - Lifetime accumulated water volume (compact `L` readout, exact `ml` on hover, total servings and daily average) and lifetime eye-rest duration (total sessions and daily average);
+    - **Drift-free lifetime accumulation**: at midnight each finished day is archived once into long-term totals (`wellness.archived`), so pruning the 30-day detail history never reduces your lifetime totals; today's live check-ins are summed on top, which means **deleting or undoing today's entries immediately lowers your lifetime totals**. Pre-existing daily history is automatically migrated into lifetime totals on first run;
+    - **Daily average is per active check-in day** (days with 0 records are excluded from the divisor);
+    - Verdicts follow recognized health standards, with color-coded badges and tailored advice:
+
+      | Item | Standard basis | Verdict tiers (based on average per active day) |
+      | --- | --- | --- |
+      | Water intake | *Dietary Guidelines for Chinese Residents (2022)*: 1500–1700 ml/day baseline + your daily goal `G` | `充足 · 已达标` avg ≥ max(1500, G) · `达标 · 基础合格` 1500 ml ≤ avg < G · `偏少 · 饮水不足` 1000–1499 ml · `不足 · 明显偏少` avg < 1000 ml |
+      | Eye rest | **20-20-20 rule** (every 20 min screen time, look ~6 m away for 20 s) + your daily goal `G` (default 300 s) | `达标 · 护眼充分` avg ≥ G · `中等 · 基本合格` ≥ 50% G · `偏少 · 休息不足` ≥ 20% G · `不足 · 用眼过载` avg < 20% G |
+
+      When no records exist yet, badges show `暂无数据` (no data).
   - **Today's log**: every check-in has a timestamp and can be deleted individually (without affecting pending reminders);
-  - **History reference**: last 7 days' water vs. eye-rest table with daily averages; history is kept for the last **30 days**;
+  - **History reference**: last 7 days' water vs. eye-rest table with daily averages; detailed daily history is kept for the last **30 days** (lifetime totals are kept forever);
   - **Configurable defaults & goals**: ml per cup (default 200, range 50–1000), daily water goal (default 2000 ml), seconds per eye break (default 20s), daily eye-rest goal (default 300s);
-  - **Automatic daily rollover**: at midnight local time, today's accumulated stats reset to zero while **pending reminders are never cleared**.
+  - **Automatic daily rollover**: at midnight local time, today's stats reset to zero and roll into lifetime totals, while **pending reminders are never cleared**.
 
 ### 4. Eye Spa Sanctuary
 
@@ -129,7 +144,7 @@ Selecting any text in the preview pops up a floating toolbar:
 - **Copy**: copies the selected text;
 - **Note**: captures the quote into the `Notes` panel where you can write your own comment.
 
-The `Notes` panel collects all your quotes and thoughts. Click `Export Notes` to export them as a **Markdown file formatted for AI agents** (`eyecare-reading-notes.md`), making it easy to hand your questions back to an AI for follow-up answers. Replacing the whole document automatically clears old notes with a toast notification to prevent cross-document mix-ups.
+The `Notes` panel collects all your quotes and thoughts. Click `Export Notes` to export them as a **Markdown file formatted for AI agents** (`eyecare-reading-notes.md`), making it easy to hand your questions back to an AI for follow-up answers. Replacing the whole document automatically clears old notes with a toast notification to prevent cross-document mix-ups. While Notes is open, the right-side reminder cards and wellness pill automatically yield to its left side so note input is never obstructed (you can also drag them elsewhere).
 
 ### 9. AI Reading Workflow and Rich Rendering
 
@@ -207,6 +222,7 @@ xdg-open app.html
 | **`Alt + B`** | Back: jump back to the Mark anchor |
 | **`Ctrl + F`** (`Cmd + F`) | Open in-document find bar (when cursor is in the source editor, default editor behavior is kept) |
 | **`Enter` / `Space`** (when a reminder card is focused) | Complete 1 pending reminder and log it to stats |
+| **Hold left button & drag** on reminder cards / `ml · s` pill | Reposition the reminder stack (6 px threshold: normal clicks still check in, never covers Notes) |
 | **`Esc`** | Close radial wheel / wellness panel → close find bar, notes panel, focus mode, and overlays → exit Immersion mode (handled step by step, never exits the wrong thing) |
 
 ---
