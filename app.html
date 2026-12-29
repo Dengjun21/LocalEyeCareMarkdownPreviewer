@@ -3622,6 +3622,7 @@ for (CompanyGroup companyGroup : companyGroups) {
                         state.waterPending = state.hydrationPending.slice();
                     }
                     delete state.hydrationPending;
+                    pruneStalePendingReminders();
                     if (typeof state.waterEnabled !== 'boolean') {
                         state.waterEnabled = typeof state.hydrationEnabled === 'boolean' ? state.hydrationEnabled : true;
                     }
@@ -5483,11 +5484,11 @@ for (CompanyGroup companyGroup : companyGroups) {
                 label: 'Water',
                 icon: 'glass-water',
                 hint: () => {
-                    const n = (state.waterPending || []).length;
+                    const n = getReminderList('water').length;
                     return n > 0 ? `喝水打卡 + 消除 1 次待办提醒（当前欠 ${n} 次）` : '记录喝一杯水（计入今日统计，不产生待办变动）';
                 },
                 badge: () => {
-                    const n = (state.waterPending || []).length;
+                    const n = getReminderList('water').length;
                     return (state.waterEnabled !== false && n > 0) ? String(n) : '';
                 },
                 run: () => {
@@ -5906,9 +5907,36 @@ for (CompanyGroup companyGroup : companyGroups) {
             return (mins > 9 * 60 && mins < 12 * 60) || (mins > 13 * 60 && mins < 18 * 60);
         }
 
+        // Keep same-day backlog across reloads, but never carry previous days' unclicked reminders into today.
+        function pruneStalePendingReminders(onlyType) {
+            const today = localDayKey();
+            const keys = onlyType
+                ? [onlyType === 'water' ? 'waterPending' : 'eyePending']
+                : ['waterPending', 'eyePending'];
+            let changed = false;
+            keys.forEach(key => {
+                if (!Array.isArray(state[key])) {
+                    state[key] = [];
+                    changed = true;
+                    return;
+                }
+                const kept = state[key].filter(p => {
+                    const ts = Number(p && p.ts);
+                    return Number.isFinite(ts) && ts > 0 && localDayKey(new Date(ts)) === today;
+                });
+                if (kept.length !== state[key].length) {
+                    state[key] = kept;
+                    changed = true;
+                }
+            });
+            if (changed) saveState();
+            return changed;
+        }
+
         function getReminderList(type) {
             const key = type === 'water' ? 'waterPending' : 'eyePending';
             if (!Array.isArray(state[key])) state[key] = [];
+            pruneStalePendingReminders(type);
             return state[key];
         }
 
@@ -8196,6 +8224,7 @@ for (CompanyGroup companyGroup : companyGroups) {
         }
 
         function syncEyeHeaderButton() {
+            if (pruneStalePendingReminders()) renderAllReminderDocks(false);
             ensureWellnessToday();
             renderWellnessUI();
             const btn = document.getElementById('btn-eye-timer');

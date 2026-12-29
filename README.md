@@ -67,7 +67,7 @@ Keeps the original clock-based reminder backlog intact while adding daily and al
   - Water (small frequent sips): every day at `10:00`, `11:00`, `14:00`, `15:00`, `16:00`, `17:00` (within 9–18 work hours, skipping the 12–13 lunch break and 18:00 end-of-day), 150–200 ml per serving;
   - Eye rest (20-20-20 rule): every 20 minutes during `09:20–11:40` and `13:20–17:40` (skipping the exact 09:00 and 13:00 boundaries), reminding you to look ~6 m (20 ft) away and blink fully for 20 seconds.
 - **Draggable reminder cards that never block your Notes**:
-  - Missed/uncompleted reminders stack and accumulate with a badge showing the pending count; **they are never auto-cleared across days**;
+  - Uncompleted reminders stack and accumulate during the day with a badge showing the pending count; **they survive same-day page reloads and app restarts**;
   - **Click the card**: completes the 1 oldest pending reminder and logs one default serving into today's stats;
   - **Click `×` on the card**: clears all pending reminders of that type at once **without adding extra entries to your stats**;
   - **Auto-dodge around Notes**: when the `Notes` panel opens on the right, the entire floating stack (water card, eye card, and `0ml · 0s` wellness pill) automatically moves to sit just left of the panel — never covering the note textareas or the preview scrollbar; the wellness stats popup also opens left of Notes. When Notes is closed and no custom position is saved, cards dock flush against the right screen edge;
@@ -91,7 +91,7 @@ Keeps the original clock-based reminder backlog intact while adding daily and al
   - **Today's log**: every check-in has a timestamp and can be deleted individually (without affecting pending reminders);
   - **History reference**: last 7 days' water vs. eye-rest table with daily averages; detailed daily history is kept for the last **30 days** (lifetime totals are kept forever);
   - **Configurable defaults & goals**: ml per cup (default 200, range 50–1000), daily water goal (default 2000 ml), seconds per eye break (default 20s), daily eye-rest goal (default 300s);
-  - **Automatic daily rollover**: at midnight local time, today's stats reset to zero and roll into lifetime totals, while **pending reminders are never cleared**.
+  - **Automatic daily rollover**: at midnight local time, today's stats reset to zero and roll into lifetime totals, and **leftover pending reminders from yesterday or earlier are cleared automatically** (for both water and eye rest) so each new day starts fresh with its own schedule. This happens immediately on opening the app and within 1 second after midnight even if the app stays open overnight (or on returning to the tab). Clearing stale pending items only removes reminder cards — it **never logs fake water/eye stats** or reduces lifetime totals.
 
 ### 4. Eye Spa Sanctuary
 
